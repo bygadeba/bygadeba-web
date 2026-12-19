@@ -723,7 +723,8 @@
       "metal": "b",
       "status": "ok",
       "img": "imagenes/piezas/pulsera-mallorca.webp",
-      "sub": "Pulsera charm perla"
+      "sub": "Pulsera charm perla",
+      "price": 8
     },
     {
       "id": "conjunto-pulsera-perlas",
