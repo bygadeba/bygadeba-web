@@ -1,9 +1,0 @@
-.git
-.gitignore
-.assetsignore
-wrangler.jsonc
-vercel.json
-netlify.toml
-package.json
-README.md
-node_modules

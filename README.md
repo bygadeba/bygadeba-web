@@ -6,6 +6,8 @@ Web estática (HTML, CSS y JavaScript, sin servidor ni base de datos). Se puede 
 
 ```
 bygadeba-web/
+├── wrangler.jsonc          Configuración para Cloudflare
+└── public/                 TODO lo que se publica
 ├── index.html              Página principal: carga el catálogo y arranca la web
 ├── 404.html                Página para direcciones que no existen
 ├── codigo/
@@ -27,6 +29,10 @@ bygadeba-web/
 ├── robots.txt
 └── package.json            Solo para verla en tu ordenador (npm run dev)
 ```
+
+## Publicar en Cloudflare (actual)
+
+La web está conectada a Cloudflare: cada commit en la rama `main` se publica solo. La configuración está en `wrangler.jsonc` (carpeta `public/`).
 
 ## Publicar en Vercel
 
@@ -55,22 +61,22 @@ Arrastra la carpeta `bygadeba-web` a app.netlify.com/drop. Listo.
 npm run dev
 ```
 
-y abre http://localhost:3000. Abrir `index.html` con doble clic **no funciona**, porque el navegador no deja leer `datos/catalogo.json` sin un servidor.
+y abre http://localhost:3000. Abrir `public/index.html` con doble clic **no funciona**, porque el navegador no deja leer `datos/catalogo.json` sin un servidor.
 
 ## Cambiar el catálogo
 
-Todo el contenido está en `datos/catalogo.json`. Hay dos formas de cambiarlo:
+Todo el contenido está en `public/datos/catalogo.json`. Hay dos formas de cambiarlo:
 
 **A. Con el modo edición (sin tocar código)**
 
 1. Abre tu web añadiendo `?editar` al final: `https://bygadeba.vercel.app/?editar`
 2. Pulsa **Editar**: cambia piezas, precios, estados, textos, añade o elimina piezas.
 3. Pulsa **Descargar catalogo.json**.
-4. Sustituye `datos/catalogo.json` por el archivo descargado (en GitHub: abre el archivo → lápiz o *Upload files*) y Vercel publica los cambios.
+4. Sustituye `public/datos/catalogo.json` por el archivo descargado (en GitHub: abre el archivo → lápiz o *Upload files*) y Vercel publica los cambios.
 
 El botón Editar solo aparece con `?editar`, pero no es una contraseña: aunque alguien lo abra, sus cambios solo se descargan en su ordenador y no afectan a la web.
 
-Las fotos nuevas que subas desde el modo edición quedan guardadas dentro del propio `catalogo.json`. Funciona, pero si añades muchas, el archivo pesa más: es mejor guardar la foto en `imagenes/piezas/` y poner su ruta en el campo `img`.
+Las fotos nuevas que subas desde el modo edición quedan guardadas dentro del propio `catalogo.json`. Funciona, pero si añades muchas, el archivo pesa más: es mejor guardar la foto en `public/imagenes/piezas/` y poner su ruta en el campo `img`.
 
 **B. Editando el archivo a mano**
 

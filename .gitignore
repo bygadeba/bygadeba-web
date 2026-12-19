@@ -3,3 +3,4 @@ Thumbs.db
 .vercel
 .netlify
 node_modules
+.wrangler

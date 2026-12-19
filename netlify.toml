@@ -1,6 +1,6 @@
 # Solo se usa si despliegas en Netlify en lugar de Vercel
 [build]
-  publish = "."
+  publish = "public"
 
 [[headers]]
   for = "/imagenes/*"
