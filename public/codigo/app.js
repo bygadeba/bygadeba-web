@@ -379,7 +379,7 @@ $('saveBtn').onclick=async()=>{
 };
 
 /* solo quien puede editar ve el botón */
-if(STATIC&&/[?&#]editar\b/.test(location.search+location.hash))$('editBtn').hidden=false;
+if(STATIC){const k=decodeURIComponent((location.search||'').slice(1).split('&')[0]||'');if(k&&window.crypto&&crypto.subtle)crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(b=>{const x=[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');if(x==='6b462930559ec833f9d667abc1a3835004ab41f932ed9fe919bf9b7de637bd3d')$('editBtn').hidden=false}).catch(()=>{})}
 (async()=>{if(STATIC)return;
   try{
     const u=await claude.use('user');

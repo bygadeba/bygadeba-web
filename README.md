@@ -51,12 +51,12 @@ Todo el contenido está en `public/datos/catalogo.json`. Hay dos formas de cambi
 
 **A. Con el modo edición (sin tocar código)**
 
-1. Abre tu web añadiendo `?editar` al final: `https://bygadeba.vercel.app/?editar`
+1. Abre tu web con tu palabra secreta al final: `https://bygadeba.com/?PALABRA` (la palabra no está escrita en el código, solo su huella cifrada)
 2. Pulsa **Editar**: cambia piezas, precios, estados, textos, añade o elimina piezas.
 3. Pulsa **Descargar catalogo.json**.
 4. Sustituye `public/datos/catalogo.json` por el archivo descargado (en GitHub: abre el archivo → lápiz o *Upload files*) y Vercel publica los cambios.
 
-El botón Editar solo aparece con `?editar`, pero no es una contraseña: aunque alguien lo abra, sus cambios solo se descargan en su ordenador y no afectan a la web.
+Aunque alguien adivinara la palabra, sus cambios solo se descargarían en su ordenador y no afectarían a la web.
 
 Las fotos nuevas que subas desde el modo edición quedan guardadas dentro del propio `catalogo.json`. Funciona, pero si añades muchas, el archivo pesa más: es mejor guardar la foto en `public/imagenes/piezas/` y poner su ruta en el campo `img`.
 
