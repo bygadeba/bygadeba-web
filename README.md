@@ -24,7 +24,6 @@ bygadeba-web/
 ├── favicon.png             Icono de la pestaña
 ├── apple-touch-icon.png    Icono al guardar la web en el móvil
 ├── og-image.jpg            Imagen que sale al compartir el enlace
-├── vercel.json             Configuración para Vercel
 ├── netlify.toml            Configuración para Netlify (si usas Netlify)
 ├── robots.txt
 └── package.json            Solo para verla en tu ordenador (npm run dev)
@@ -33,23 +32,6 @@ bygadeba-web/
 ## Publicar en Cloudflare (actual)
 
 La web está en **https://bygadeba.com** (Cloudflare; www.bygadeba.com redirige ahí). Cada commit en la rama `main` se publica solo. La configuración está en `wrangler.jsonc` (carpeta `public/`).
-
-## Publicar en Vercel
-
-**Opción fácil (sin GitHub):**
-
-1. Entra en vercel.com y crea una cuenta gratuita.
-2. Instala la herramienta: `npm i -g vercel` (necesitas Node.js).
-3. Dentro de la carpeta `bygadeba-web`, ejecuta `vercel` y responde a las preguntas (todo por defecto). Para la versión definitiva: `vercel --prod`.
-
-**Opción recomendada (con GitHub, se actualiza sola):**
-
-1. Crea un repositorio en GitHub y sube esta carpeta.
-2. En vercel.com → *Add New → Project* → elige el repositorio.
-3. *Framework Preset*: **Other**. No hace falta comando de build ni carpeta de salida.
-4. *Deploy*. Cada vez que cambies un archivo en GitHub, Vercel publica la nueva versión en un minuto.
-
-Tu web quedará en una dirección tipo `bygadeba.vercel.app`. Si más adelante compras un dominio, se añade en *Settings → Domains*.
 
 ## Publicar en Netlify
 
