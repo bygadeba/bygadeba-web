@@ -32,7 +32,7 @@ bygadeba-web/
 
 ## Publicar en Cloudflare (actual)
 
-La web está conectada a Cloudflare: cada commit en la rama `main` se publica solo. La configuración está en `wrangler.jsonc` (carpeta `public/`).
+La web está en **https://bygadeba.com** (Cloudflare; www.bygadeba.com redirige ahí). Cada commit en la rama `main` se publica solo. La configuración está en `wrangler.jsonc` (carpeta `public/`).
 
 ## Publicar en Vercel
 
