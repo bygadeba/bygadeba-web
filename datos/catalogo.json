@@ -1,0 +1,1018 @@
+{
+  "h1": "Pendientes hechos a mano",
+  "h2": "Accesorios únicos para elevar tus outfits día a día",
+  "howTitle": "¿Cómo hacer un pedido en ByGadeba?",
+  "howLead": "Dos maneras diferentes.",
+  "opts": [
+    {
+      "label": "Opción 1",
+      "title": "¿Te gusta algún modelo del catálogo?",
+      "big": "Crea tu carrito y ¡listo!",
+      "text": "Desde carrito, tendrás la opción de enviarmelo por dm y yo preparo tu pedido con todo el cariño."
+    },
+    {
+      "label": "Opción 2",
+      "title": "¿Buscas algo personalizado?",
+      "big": "¡Escríbeme y lo diseñamos juntas!",
+      "text": "Si tienes accesorios que quieres darle una segunda vida, buscas algo personalizado, ... cuéntame la idea, los colores o la ocasión y creo una pieza solo para ti."
+    }
+  ],
+  "pieces": [
+    {
+      "id": "gota-cornalina",
+      "driveId": "1NPIQ5-GginpzuhFkY4kCjNUNqeqKPhUi",
+      "name": "Marrakech",
+      "desc": "Botón martillado de acero inoxidable, bola de vidrio rojo, anilla martillada y una gota larga de resina roja. Un rojo intenso que se convierte en protagonista.",
+      "tags": [
+        "largos",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/marrakech.webp",
+      "sub": "Gota roja",
+      "price": 8
+    },
+    {
+      "id": "orbita-amatista",
+      "driveId": "1pxwWNOt4dg2wjqUCvEomzH98sIGKy2Oi",
+      "name": "Praga",
+      "desc": "Barra fina de acero inoxidable con dos aros superpuestos y una bola de vidrio morado en el centro. Geométricos y ligeros.",
+      "tags": [
+        "largos",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/praga.webp",
+      "sub": "Órbita morada",
+      "price": 12
+    },
+    {
+      "id": "luna-perla",
+      "driveId": "1tkMLFfVafgl6z_qlZbVo42UHrMxGSCrN",
+      "name": "París",
+      "desc": "Disco martillado de acero inoxidable, bola color marfil y aro fino con una cadenita rematada en una perla.",
+      "tags": [
+        "largos",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/paris.webp",
+      "sub": "Luna y perla",
+      "price": 12
+    },
+    {
+      "id": "racimo-perlas",
+      "driveId": "1BifoCsO5G_6A_AW8sMLR-maKvUk5FwyZ",
+      "name": "Brujas",
+      "desc": "Botón y eslabón alargado de acero inoxidable con un pequeño racimo de perlas al final. Discretos y elegantes.",
+      "tags": [
+        "cortos",
+        "diario",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/brujas.webp",
+      "sub": "Racimo de perlas",
+      "price": 8
+    },
+    {
+      "id": "aros-perla-azul",
+      "driveId": "1Yu1DN-nLe8ZshAukfyl8_YcP82AMZHrR",
+      "name": "Biarritz",
+      "desc": "Aros gruesos de acero inoxidable con charms de perla y bolitas de vidrio en azul y gris. Puedes jugar con los charms.",
+      "tags": [
+        "aros",
+        "diario",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/biarritz.webp",
+      "sub": "Aros perla y azul",
+      "price": 8
+    },
+    {
+      "id": "perlas-cascada",
+      "driveId": "1Mq1tmDGArmFcuAJvVP8tRHmOsi4CkaQ4",
+      "name": "Kobe",
+      "desc": "Tres racimos de perlas de 6mm unidos por cadena fina de acero inoxidable. Largos y con mucho movimiento, perfectos para una boda o un evento.",
+      "tags": [
+        "largos",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/kobe.webp",
+      "sub": "Perlas en cascada",
+      "price": 12
+    },
+    {
+      "id": "cadenas-perlas",
+      "driveId": "1FrS6W3WOXlPHeSj1UNtM3-j1ciKNGtDy",
+      "name": "Montecarlo",
+      "desc": "Aro pequeño de acero inoxidable con eslabones, cadenas finas y perlas a distintas alturas. Largos y llenos de detalle.",
+      "tags": [
+        "aros",
+        "largos",
+        "invitada",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/montecarlo.webp",
+      "sub": "Cadenas y perlas",
+      "price": 8
+    },
+    {
+      "id": "aros-tres-perlas",
+      "driveId": "1UrO6RHJNBVNi-TSPri57W_t3OBFpbajd",
+      "name": "Burdeos",
+      "desc": "Aro pequeño de acero inoxidable con tres perlas engarzadas en cadena. Fáciles de llevar a diario y también en un evento.",
+      "tags": [
+        "aros",
+        "largos",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/burdeos.webp",
+      "sub": "Aros tres perlas",
+      "price": 8
+    },
+    {
+      "id": "perla-lapislazuli",
+      "driveId": "1-wM9dGGc49GuZ2CgyIiLq_EKTE0CooMP",
+      "name": "Oslo",
+      "desc": "Perlas alternadas con bolitas de vidrio azul noche en cadena de acero inoxidable.",
+      "tags": [
+        "largos",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/oslo.webp",
+      "sub": "Perlas y azul noche",
+      "price": 8
+    },
+    {
+      "id": "candelabro-turquesa",
+      "img": "imagenes/piezas/sevilla-turquesa.webp",
+      "name": "Sevilla turquesa",
+      "desc": "Botón martillado de acero inoxidable y aro bordado con cristalitos turquesa, del que cuelgan gotas de vidrio tornasolado.",
+      "tags": [
+        "largos",
+        "aros",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Candelabro turquesa",
+      "price": 12
+    },
+    {
+      "id": "candelabro-rojo",
+      "img": "imagenes/piezas/sevilla-rojo.webp",
+      "name": "Sevilla rojo",
+      "desc": "Botón martillado de acero inoxidable y aro bordado con cristalitos rojos, del que cuelgan gotas de vidrio rojo.",
+      "tags": [
+        "largos",
+        "aros",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Candelabro rojo",
+      "price": 12
+    },
+    {
+      "id": "ambar",
+      "img": "imagenes/piezas/florencia.webp",
+      "name": "Florencia",
+      "desc": "Botón martillado de acero inoxidable, bola de vidrio, pieza de resina ámbar y una gota larga de resina color marfil.",
+      "tags": [
+        "largos",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Ámbar",
+      "price": 8
+    },
+    {
+      "id": "rosa-playa",
+      "img": "imagenes/piezas/formentera.webp",
+      "name": "Formentera",
+      "desc": "Aro de acero inoxidable con un cilindro de resina rosa, una estrella de mar blanca y un cristalito.",
+      "tags": [
+        "aros",
+        "verano",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Rosa playa",
+      "price": 8
+    },
+    {
+      "id": "estrella-mar-lila",
+      "img": "imagenes/piezas/menorca.webp",
+      "name": "Menorca",
+      "desc": "Aro de acero inoxidable con una bola de vidrio lila y una estrella de mar blanca.",
+      "tags": [
+        "aros",
+        "verano",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Estrella de mar lila",
+      "price": 8
+    },
+    {
+      "id": "arco-rosa-naranja",
+      "img": "imagenes/piezas/valencia-rosa.webp",
+      "name": "Valencia rosa",
+      "desc": "Pareja asimétrica: barra y arco de acero inoxidable con cilindros de resina rosa y naranja y cristalitos.",
+      "tags": [
+        "largos",
+        "fiesta",
+        "verano"
+      ],
+      "metal": "d",
+      "status": "ok",
+      "sub": "Arco rosa y naranja",
+      "price": 12
+    },
+    {
+      "id": "arco-naranja-jade",
+      "img": "imagenes/piezas/valencia-verde.webp",
+      "name": "Valencia verde",
+      "desc": "Pareja asimétrica: barra y arco de acero inoxidable con cilindros de resina naranja y verde agua.",
+      "tags": [
+        "largos",
+        "fiesta",
+        "verano"
+      ],
+      "metal": "d",
+      "status": "ok",
+      "sub": "Arco naranja y jade",
+      "price": 12
+    },
+    {
+      "id": "martillado-rubi",
+      "img": "imagenes/piezas/granada.webp",
+      "name": "Granada",
+      "desc": "Tres anillas martilladas de acero inoxidable, cada una con una bolita de vidrio rojo en el centro.",
+      "tags": [
+        "largos",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "nostock",
+      "sub": "Martillado rubí",
+      "price": 8
+    },
+    {
+      "id": "martillado-plata",
+      "img": "imagenes/piezas/berlin.webp",
+      "name": "Berlín",
+      "desc": "Botón y cuatro anillas martilladas de acero inoxidable en cascada. Un clásico con mucho brillo.",
+      "tags": [
+        "largos",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "nostock",
+      "driveId": "1ePRL2GKh2pHRM6P7ZU4fCTo-kLQkBBmh",
+      "sub": "Martillado plata",
+      "price": 8
+    },
+    {
+      "id": "gota-miel",
+      "img": "imagenes/piezas/siena.webp",
+      "name": "Siena",
+      "desc": "Botón martillado de acero inoxidable, anilla, pieza de resina amarilla y gota larga de resina en tonos miel.",
+      "tags": [
+        "largos",
+        "verano",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Gota de miel",
+      "price": 8
+    },
+    {
+      "id": "jardin-agua",
+      "img": "imagenes/piezas/positano.webp",
+      "name": "Positano",
+      "desc": "Botón martillado de acero inoxidable con bolitas de vidrio verde agua y coral y una pieza de resina clara.",
+      "tags": [
+        "largos",
+        "verano",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Jardín de agua",
+      "price": 8
+    },
+    {
+      "id": "luna-nacar",
+      "img": "imagenes/piezas/lisboa.webp",
+      "name": "Lisboa",
+      "desc": "Disco grande de nácar con un racimo de bolitas de vidrio azul noche, colgando de un gancho de acero inoxidable.",
+      "tags": [
+        "cortos",
+        "verano",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Luna de nácar",
+      "price": 8
+    },
+    {
+      "id": "petalos-nacar",
+      "img": "imagenes/piezas/venecia.webp",
+      "name": "Venecia",
+      "desc": "Gancho de acero inoxidable con una cascada de pétalos nacarados que reflejan la luz.",
+      "tags": [
+        "largos",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Pétalos de nácar",
+      "price": 8
+    },
+    {
+      "id": "granate-ondulado",
+      "img": "imagenes/piezas/toledo.webp",
+      "name": "Toledo",
+      "desc": "Alambre ondulado de acero inoxidable con piedrecitas en tono granate.",
+      "tags": [
+        "largos",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Ondulado granate",
+      "price": 8
+    },
+    {
+      "id": "cuarzo-ondulado",
+      "img": "imagenes/piezas/salamanca.webp",
+      "name": "Salamanca",
+      "desc": "Alambre ondulado de acero inoxidable con piedrecitas claras.",
+      "tags": [
+        "largos",
+        "diario",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Ondulado claro",
+      "price": 8
+    },
+    {
+      "id": "ojo-tigre",
+      "img": "imagenes/piezas/el-cairo.webp",
+      "name": "El Cairo",
+      "desc": "Varilla fina de acero inoxidable rematada con piedrecitas en tonos tostados.",
+      "tags": [
+        "largos",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Piedrecitas tostadas",
+      "price": 8
+    },
+    {
+      "id": "cornalina",
+      "img": "imagenes/piezas/petra.webp",
+      "name": "Petra",
+      "desc": "Varilla fina de acero inoxidable con piedrecitas en tonos rojizos.",
+      "tags": [
+        "largos",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Piedrecitas rojizas",
+      "price": 8
+    },
+    {
+      "id": "howlita",
+      "img": "imagenes/piezas/cadiz.webp",
+      "name": "Cádiz",
+      "desc": "Cadena de acero inoxidable que cae en lazo, con piedrecitas blancas.",
+      "tags": [
+        "largos",
+        "diario",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Lazo de piedrecitas",
+      "price": 8
+    },
+    {
+      "id": "azul-perla",
+      "img": "imagenes/piezas/mykonos.webp",
+      "name": "Mykonos",
+      "desc": "Barra de acero inoxidable con una perla y una bola de vidrio azul.",
+      "tags": [
+        "largos",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Azul y perla",
+      "price": 12
+    },
+    {
+      "id": "perla-varilla",
+      "img": "imagenes/piezas/copenhague.webp",
+      "name": "Copenhague",
+      "desc": "Varilla muy fina de acero inoxidable rematada con una perla. Minimalistas.",
+      "tags": [
+        "largos",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Perla y varilla",
+      "price": 12
+    },
+    {
+      "id": "circulo-perla",
+      "img": "imagenes/piezas/ginebra.webp",
+      "name": "Ginebra",
+      "desc": "Botón de acero inoxidable, aro fino y dos perlas.",
+      "tags": [
+        "cortos",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Círculo y perla",
+      "price": 8
+    },
+    {
+      "id": "perlas-circulo",
+      "img": "imagenes/piezas/lucerna.webp",
+      "name": "Lucerna",
+      "desc": "Botón y aro de acero inoxidable con tres perlas separadas por bolitas de acero.",
+      "tags": [
+        "cortos",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Perlas en columna",
+      "price": 8
+    },
+    {
+      "id": "aros-perlas-barrocas",
+      "img": "imagenes/piezas/niza.webp",
+      "name": "Niza",
+      "desc": "Aros pequeños de acero inoxidable con perlas a distintas alturas.",
+      "tags": [
+        "aros",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Aros perla barroca",
+      "price": 8
+    },
+    {
+      "id": "nacar-eslabon",
+      "img": "imagenes/piezas/viena.webp",
+      "name": "Viena",
+      "desc": "Eslabón alargado de acero inoxidable del que cuelga una bola de nácar. Ligeros y sencillos, para llevar a diario.",
+      "tags": [
+        "cortos",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Eslabón y nácar",
+      "price": 8
+    },
+    {
+      "id": "gota-nacar",
+      "img": "imagenes/piezas/milan.webp",
+      "name": "Milán",
+      "desc": "Gancho de acero inoxidable con una bola de nácar. El básico para todos los días.",
+      "tags": [
+        "cortos",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Gota de nácar",
+      "price": 8
+    },
+    {
+      "id": "anillas-rojas",
+      "img": "imagenes/piezas/oporto-rojo.webp",
+      "name": "Oporto rojo",
+      "desc": "Tres anillas de acero inoxidable bordadas con bolitas de vidrio rojo.",
+      "tags": [
+        "cortos",
+        "fiesta",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Anillas rojas",
+      "price": 8
+    },
+    {
+      "id": "anillas-turquesa",
+      "img": "imagenes/piezas/oporto-turquesa.webp",
+      "name": "Oporto turquesa",
+      "desc": "Tres anillas de acero inoxidable bordadas con bolitas de vidrio turquesa.",
+      "tags": [
+        "cortos",
+        "verano",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Anillas turquesa",
+      "price": 8
+    },
+    {
+      "id": "anillas-lila",
+      "img": "imagenes/piezas/oporto-lila.webp",
+      "name": "Oporto lila",
+      "desc": "Tres anillas de acero inoxidable bordadas con bolitas de vidrio lila.",
+      "tags": [
+        "cortos",
+        "verano",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Anillas lila",
+      "price": 8
+    },
+    {
+      "id": "rosario-color",
+      "img": "imagenes/piezas/estambul.webp",
+      "name": "Estambul",
+      "desc": "Cadena de acero inoxidable con bolitas de vidrio en tonos lila y arena.",
+      "tags": [
+        "largos",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Rosario de color",
+      "price": 8
+    },
+    {
+      "id": "lentejuelas",
+      "img": "imagenes/piezas/monaco.webp",
+      "name": "Mónaco",
+      "desc": "Barra larga de acero inoxidable con un racimo de lentejuelas doradas que se mueven y suenan.",
+      "tags": [
+        "largos",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "driveId": "1bx6Oj02Y8DlwQFiULPOXFBMaEo8uge1C",
+      "sub": "Lentejuelas doradas",
+      "price": 12
+    },
+    {
+      "id": "estrella-mar-dorada",
+      "img": "imagenes/piezas/tulum.webp",
+      "name": "Tulum",
+      "desc": "Gancho de acero inoxidable con bolitas de vidrio verde y una estrella de mar de acero.",
+      "tags": [
+        "largos",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Estrella de mar dorada",
+      "price": 8
+    },
+    {
+      "id": "estrellas-oro",
+      "img": "imagenes/piezas/estocolmo.webp",
+      "name": "Estocolmo",
+      "desc": "Aro de acero inoxidable con una estrella central y una lluvia de estrellitas.",
+      "tags": [
+        "largos",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Estrellas oro",
+      "price": 12
+    },
+    {
+      "id": "estrellas-plata",
+      "img": "imagenes/piezas/estocolmo-plata.webp",
+      "name": "Estocolmo plata",
+      "desc": "Aro de acero inoxidable con una estrella central y una lluvia de estrellitas, en plateado.",
+      "tags": [
+        "largos",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Estrellas plata",
+      "price": 12
+    },
+    {
+      "id": "aros-estrellas-mix",
+      "img": "imagenes/piezas/reikiavik.webp",
+      "name": "Reikiavik",
+      "desc": "Aros de acero inoxidable de los que caen cadenas llenas de estrellitas.",
+      "tags": [
+        "largos",
+        "aros",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Constelación",
+      "price": 12
+    },
+    {
+      "id": "cascada-plata",
+      "img": "imagenes/piezas/santorini.webp",
+      "name": "Santorini",
+      "desc": "Aro pequeño de acero inoxidable del que caen varias cadenas finas hasta el hombro. Brillan con cada movimiento.",
+      "tags": [
+        "largos",
+        "aros",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Cascada plateada",
+      "price": 12
+    },
+    {
+      "id": "espiga",
+      "img": "imagenes/piezas/atenas.webp",
+      "name": "Atenas",
+      "desc": "Cadena de acero inoxidable que atraviesa la oreja, con hojas en forma de espiga. Delicados y muy originales.",
+      "tags": [
+        "largos",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Espiga",
+      "price": 8
+    },
+    {
+      "id": "aros-jade",
+      "img": "imagenes/piezas/kioto.webp",
+      "name": "Kioto",
+      "desc": "Aro de acero inoxidable con un disco verde jade y una cadenita.",
+      "tags": [
+        "aros",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Aros jade",
+      "price": 8
+    },
+    {
+      "id": "pulsera-charm-perla",
+      "driveId": "1tOUT2nfpsD8AUmpxzZl4nzwL3YBABxOP",
+      "name": "Pulsera Mallorca",
+      "desc": "Pulsera de eslabones alargados de acero inoxidable con un charm de perla.",
+      "tags": [
+        "pulseras",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/pulsera-mallorca.webp",
+      "sub": "Pulsera charm perla"
+    },
+    {
+      "id": "conjunto-pulsera-perlas",
+      "driveId": "1PqS0B44u3upONQToT-sqc7_NkxeMazkQ",
+      "name": "Conjunto Ámsterdam",
+      "desc": "Pulsera de eslabones de acero inoxidable con perlas y pendientes de eslabón con perla a juego.",
+      "tags": [
+        "pulseras",
+        "conjuntos",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/conjunto-amsterdam.webp",
+      "sub": "Pulsera y pendientes de perlas",
+      "price": 15
+    },
+    {
+      "id": "collar-concha-coral",
+      "driveId": "1_qYFJ9Qv_T8vWkLfWR5-YGg5cdpA85SW",
+      "name": "Collar Ibiza coral",
+      "desc": "Cadena fina de acero inoxidable con estrellas de mar blancas, cilindros de resina coral y una concha natural.",
+      "tags": [
+        "collares",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/collar-ibiza-coral.webp",
+      "sub": "Collar concha coral",
+      "price": 12
+    },
+    {
+      "id": "collar-concha-azul",
+      "driveId": "1y6Jj8lgWHq9AKNZTApOy_3t3Y45EsbBc",
+      "name": "Collar Ibiza azul",
+      "desc": "Cadena fina de acero inoxidable con estrellas de mar blancas, cilindros de resina azul y una concha natural.",
+      "tags": [
+        "collares",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/collar-ibiza-azul.webp",
+      "sub": "Collar concha azul",
+      "price": 12
+    },
+    {
+      "id": "collar-concha-verde",
+      "driveId": "14NU4_dFFeffQlTcRQMl35pX3B1_ZycjQ",
+      "name": "Collar Ibiza verde",
+      "desc": "Cadena fina de acero inoxidable con estrellas de mar blancas, cilindros de resina verde agua y una concha natural.",
+      "tags": [
+        "collares",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/collar-ibiza-verde.webp",
+      "sub": "Collar concha verde",
+      "price": 12
+    },
+    {
+      "id": "conjunto-concha-coral",
+      "driveId": "1sJo6G6NtjKLFs3ElFA5Eo3My4xkfEljg",
+      "name": "Conjunto Ibiza coral",
+      "desc": "Collar Ibiza coral con aros a juego de resina coral y concha, en acero inoxidable.",
+      "tags": [
+        "collares",
+        "conjuntos",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/conjunto-ibiza-coral.webp",
+      "sub": "Collar y aros de concha coral",
+      "price": 18
+    },
+    {
+      "id": "conjunto-concha-azul",
+      "driveId": "1bDUMFWrKzcLFZJi7nvxLgiITDcxVW0xQ",
+      "name": "Conjunto Ibiza azul",
+      "desc": "Collar Ibiza azul con aros a juego de resina azul y concha, en acero inoxidable.",
+      "tags": [
+        "collares",
+        "conjuntos",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/conjunto-ibiza-azul.webp",
+      "sub": "Collar y aros de concha azul",
+      "price": 18
+    },
+    {
+      "id": "conjunto-concha-verde",
+      "driveId": "121O278KRwQ5mGf0KDjRwVzPQnwbZAAtO",
+      "name": "Conjunto Ibiza verde",
+      "desc": "Collar Ibiza verde con aros a juego de resina verde agua y concha, en acero inoxidable.",
+      "tags": [
+        "collares",
+        "conjuntos",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/conjunto-ibiza-verde.webp",
+      "sub": "Collar y aros de concha verde",
+      "price": 18
+    },
+    {
+      "id": "conjunto-perla-azul",
+      "driveId": "1N9_SQePPOYvx0_5-A4Pu-pm7IayA9TVs",
+      "name": "Conjunto Capri",
+      "desc": "Collar de perlas y bolitas de vidrio azul con pendientes largos a juego, en acero inoxidable.",
+      "tags": [
+        "collares",
+        "conjuntos",
+        "invitada",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/conjunto-capri.webp",
+      "sub": "Collar y pendientes de perla y azul",
+      "price": 15
+    },
+    {
+      "id": "collar-jade",
+      "img": "imagenes/piezas/collar-kioto.webp",
+      "name": "Collar Kioto",
+      "desc": "Cadena fina de acero inoxidable con un disco verde jade.",
+      "tags": [
+        "collares",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Collar jade",
+      "price": 10
+    },
+    {
+      "id": "collar-perlas",
+      "driveId": "1FDL5GH5-eqgXAkONQtSmbmuOJFzJd7f6",
+      "name": "Collar Roma",
+      "desc": "Cadena fina de acero inoxidable con perlas en el centro.",
+      "tags": [
+        "collares",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/collar-roma.webp",
+      "sub": "Collar perlas",
+      "price": 12
+    },
+    {
+      "id": "conjunto-jade",
+      "driveId": "1E0-KUy6b-Oir-5y6IJoFyHYCMHvFWIWI",
+      "name": "Conjunto Kioto",
+      "desc": "Collar con disco verde jade y los aros Kioto a juego, en acero inoxidable.",
+      "tags": [
+        "collares",
+        "conjuntos",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/conjunto-kioto.webp",
+      "sub": "Collar y aros jade",
+      "price": 15
+    },
+    {
+      "id": "conjunto-perlas",
+      "img": "imagenes/piezas/conjunto-roma.webp",
+      "name": "Conjunto Roma",
+      "desc": "Collar Roma con sus pendientes de perla a juego, en acero inoxidable.",
+      "tags": [
+        "collares",
+        "conjuntos",
+        "diario",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Collar y pendientes de perlas",
+      "price": 20
+    },
+    {
+      "id": "collar-lluvia",
+      "img": "imagenes/piezas/collar-marbella.webp",
+      "name": "Collar Marbella",
+      "desc": "Cadena en Y de acero inoxidable con tres láminas que caen en vertical.",
+      "tags": [
+        "collares",
+        "diario",
+        "fiesta"
+      ],
+      "metal": "d",
+      "status": "ok",
+      "sub": "Collar de láminas",
+      "price": 12
+    }
+  ],
+  "logo": "imagenes/logo.png",
+  "feed": [
+    "imagenes/instagram/publicacion-1.webp",
+    "imagenes/instagram/publicacion-2.webp",
+    "imagenes/instagram/publicacion-3.webp",
+    "imagenes/instagram/publicacion-4.webp",
+    "imagenes/instagram/publicacion-5.webp",
+    "imagenes/instagram/publicacion-6.webp",
+    "imagenes/instagram/publicacion-7.webp",
+    "imagenes/instagram/publicacion-8.webp"
+  ],
+  "legal": [
+    {
+      "t": "Aviso legal",
+      "p": [
+        "## Titular",
+        "Esta web es el catálogo de ByGadeba, marca de bisutería hecha a mano por Ángela Garrote.",
+        "- Email de contacto: bygadeba@gmail.com",
+        "- Instagram: @bygadeba",
+        "## Uso de la web",
+        "La web sirve para consultar los modelos y preparar un pedido. El pedido no se cierra en la web: se envía por mensaje directo de Instagram o por email y se confirma por esa vía.",
+        "Las fotos, textos y diseños de las piezas son propiedad de ByGadeba. No se pueden copiar ni usar sin permiso."
+      ]
+    },
+    {
+      "t": "Condiciones de venta",
+      "p": [
+        "## Cómo se hace un pedido",
+        "Preparas tu carrito en la web y me lo envías por Instagram o por email. El pedido queda confirmado cuando te respondo con el precio final, el plazo y la forma de pago, y tú das el visto bueno.",
+        "## Precios y pago",
+        "Te indico el precio de cada pieza al confirmar el pedido.",
+        "- Formas de pago: [PENDIENTE: Bizum, transferencia…]",
+        "## Plazo de elaboración",
+        "Cada pieza se hace a mano bajo pedido. Necesito al menos 6 días para prepararla. Si la necesitas para una fecha concreta, dímelo al hacer el pedido y te confirmo si llego.",
+        "## Piezas artesanales",
+        "Cada pieza es única. Al estar hecha a mano y con materiales naturales, puede haber pequeñas diferencias con la foto: el tamaño, la forma o el tono de una perla, el veteado de la resina o el color del vidrio. Estas diferencias forman parte del carácter de la pieza y no se consideran un defecto.",
+        "## Materiales",
+        "- Metal: acero inoxidable, en dorado o plateado.",
+        "- Bolitas de colores: vidrio.",
+        "- Piezas alargadas de color: resina.",
+        "- Perlas, nácar y conchas naturales."
+      ]
+    },
+    {
+      "t": "Envíos",
+      "p": [
+        "- Zona de envío: [PENDIENTE: península / toda España…]",
+        "- Coste: [PENDIENTE: precio del envío o si es gratis a partir de un importe]",
+        "- Plazo de entrega: [PENDIENTE: días de envío] una vez terminada la pieza.",
+        "También es posible la entrega en mano en Madrid, si lo acordamos.",
+        "Si el paquete llega dañado, escríbeme en las 48 horas siguientes a recibirlo con una foto del paquete y de la pieza."
+      ]
+    },
+    {
+      "t": "Garantía y devoluciones",
+      "p": [
+        "## Garantía",
+        "Todas las piezas tienen la garantía que marca la ley. Si una pieza llega con un defecto de fabricación, escríbeme con una foto y la reparo o la sustituyo sin coste.",
+        "No se consideran defectos:",
+        "- Las pequeñas diferencias propias de una pieza hecha a mano y de los materiales naturales (por ejemplo, que la perla no sea idéntica a la de la foto).",
+        "- El desgaste por el uso, los golpes, tirones o el contacto con agua, perfume, cremas o productos químicos.",
+        "## Cuidados",
+        "Para que tus piezas duren más, guárdalas por separado y en seco, y póntelas después del perfume y las cremas.",
+        "## Devoluciones",
+        "- Pendientes: por higiene se entregan precintados. Una vez abierto el precinto no se admite su devolución.",
+        "- Piezas personalizadas o hechas según tus indicaciones: no admiten devolución.",
+        "- Resto de piezas (collares y pulseras del catálogo sin personalizar): tienes 14 días desde que las recibes para devolverlas sin dar explicaciones, sin usar y en su estado original. Escríbeme antes de enviarlas. Los gastos de la devolución corren de tu cuenta y te devuelvo el importe en un máximo de 14 días."
+      ]
+    },
+    {
+      "t": "Privacidad",
+      "p": [
+        "## Qué datos uso",
+        "Solo los que me das al hacer un pedido: tu nombre, tu usuario de Instagram o tu email y la dirección de envío.",
+        "## Para qué",
+        "Únicamente para gestionar y enviar tu pedido y contactar contigo sobre él. No los cedo a nadie, salvo a la empresa de transporte para hacer la entrega.",
+        "## Cuánto tiempo",
+        "Los guardo mientras dure el pedido y el tiempo que obligue la ley.",
+        "## Tus derechos",
+        "Puedes pedirme acceder a tus datos, corregirlos o borrarlos escribiendo a bygadeba@gmail.com. Si crees que no se han tratado bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+        "## Cookies",
+        "Esta web no usa cookies de seguimiento ni publicidad. El carrito se guarda solo en tu navegador para que no lo pierdas, y no me llega ningún dato hasta que tú me envías el pedido."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "bygadeba-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catálogo web de ByGadeba: pendientes hechos a mano",
+  "scripts": {
+    "dev": "npx --yes serve . -l 3000"
+  }
+}

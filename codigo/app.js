@@ -1,0 +1,392 @@
+{
+const HEAD="<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Cat\u00e1logo ByGadeba</title>\n<meta name=\"claude:search\" content=\"Cat\u00e1logo web de pendientes y collares hechos a mano, con una secci\u00f3n de c\u00f3mo hacer un pedido. Galer\u00eda de piezas sobre fondo blanco que se filtra por tipo, ocasión y metal, con vista ampliada y un modo edici\u00f3n para la due\u00f1a. Estilo lookbook minimalista con tipograf\u00eda serif.\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap\" rel=\"stylesheet\">\n";
+const DATA=JSON.parse(document.getElementById('data').textContent);
+let D=structuredClone(DATA); // borrador de edición
+const TIPO=[['largos','Largos'],['aros','Aros'],['cortos','Cortos'],['collares','Collares'],['pulseras','Pulseras'],['conjuntos','Conjuntos']];
+const OCC=[['diario','Diario'],['fiesta','Fiesta'],['verano','Verano'],['invitada','Invitada']];
+const TL=Object.fromEntries([...TIPO,...OCC]);
+const MET=[['','Todos'],['d','Dorado'],['p','Plateado']];
+const ML={d:'Dorado',p:'Plateado',b:'Dorado o plateado'};
+const ST={ok:'Disponible',nostock:'Sin stock',sold:'Vendida',off:'Oculta'};
+const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigits:Number.isInteger(+v)?0:2,maximumFractionDigits:2})+' €';
+const hasP=p=>typeof p.price=='number'&&p.price>0;
+const canBuy=p=>p.status=='ok'||p.status=='nostock';
+const IG='https://www.instagram.com/bygadeba/', DM='https://ig.me/m/bygadeba', MAIL='bygadeba@gmail.com';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeImg=u=>typeof u=='string'&&(/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)||/^imagenes\/[a-z0-9\-\/]+\.(webp|png|jpg)$/.test(u))?u:'';
+const STATIC=typeof window.claude=='undefined';
+const $=id=>document.getElementById(id);
+let tipo='',occ='',met='',list=[],cur=0,editing=false,dirty=0,editIdx=-1,pendingImg=null,pendingImg2,curImg=0;
+let artifactNS=null,assetsNS=null;
+
+/* ---------- estructura ---------- */
+document.getElementById('app').innerHTML=`
+<div class="topbar">Hecho a mano en España</div>
+<header><div class="wrap">
+  <a class="logo" href="#todo" aria-label="ByGadeba, inicio"><img src="${safeImg(D.logo)}" alt="ByGadeba"></a>
+  <nav><span class="links" id="navlinks"><a href="#catalogo">Catálogo</a><a href="#como-funciona">Cómo funciona</a><a href="${IG}">Instagram</a><a href="#info" data-info="0">Información</a></span><button id="burger" class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button><button id="cartBtn" class="cartb" aria-label="Mi pedido">Mi pedido <span id="cartN">0</span></button><button id="editBtn" hidden>Editar</button></nav>
+</div></header>
+<section class="intro wrap"><h1 id="h1"></h1><h2 id="h2"></h2></section>
+<section id="catalogo"><div class="wrap">
+  <h2 class="sec">Catálogo</h2>
+  <div class="bar"><div class="frow"><span class="fl">Tipo</span><div class="chips" id="chipsT"></div></div><div class="frow"><span class="fl">Ocasión</span><div class="chips" id="chipsO"></div></div><div class="metal" id="metal"><span class="fl">Metal</span></div></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+<section id="como-funciona"><div class="wrap">
+  <h2 class="sec" id="howTitle"></h2><p class="lead" id="howLead"></p>
+  <div class="opts" id="opts"></div>
+</div></section>
+<section id="instagram"><div class="wrap">
+  <h2 class="sec">Sígueme en Instagram</h2>
+  <div class="igcard">
+    <div class="ighead">
+      <a class="igav" href="${IG}"><img src="${safeImg(D.logo)}" alt=""></a>
+      <div class="igtxt"><b>@bygadeba</b><span>Pendientes hechos a mano</span><span class="igmut">Novedades, procesos de taller y cómo quedan puestos</span></div>
+      <a class="igbtn" href="${IG}">Ver perfil</a>
+    </div>
+    <div class="iggrid" id="iggrid"></div>
+  </div>
+</div></section>
+<footer><div class="wrap"><h2>Hecho a mano en España</h2><a href="${IG}">Conócenos</a>
+  <nav class="flegal" id="flegal"></nav></div></footer>
+<dialog id="idlg"><div class="form legal">
+  <button class="btn x" id="iclose" aria-label="Cerrar">✕</button>
+  <h3>Información</h3>
+  <div class="ltabs" id="ltabs"></div>
+  <div id="lbody"></div>
+</div></dialog>
+
+<dialog id="dlg"><button class="btn x" id="close" aria-label="Cerrar">✕</button>
+  <div class="lb"><div class="gal"><div class="ph"><img id="dimg" alt=""></div><div class="thumbs" id="dthumbs"></div></div>
+  <div class="info"><h3 id="dname"></h3><p id="dsub" class="dsub"></p><p id="dprice" class="dprice"></p><p id="dstock" class="dstock" hidden>Ahora mismo no tengo material para esta pieza. Puedes pedirla igualmente: te aviso de cuándo podré tenerla.</p><p id="dtags"></p><p id="ddesc"></p><p class="note">Hecho a mano: cada pieza es única y puede variar ligeramente respecto a la foto, sobre todo las perlas.</p>
+  <div class="addbox" id="addbox"><div id="dmetal" class="seg"></div><button class="btn main" id="addCart">Añadir a mi pedido</button><p class="note" id="addok" hidden></p></div>
+  <div class="nav"><button class="btn" id="prev">← Anterior</button><button class="btn" id="next">Siguiente →</button></div></div></div>
+</dialog>
+
+<dialog id="cdlg"><div class="form">
+  <button class="btn x" id="cclose" aria-label="Cerrar">✕</button>
+  <h3>Mi pedido</h3>
+  <div id="citems"></div>
+  <div class="ctot" id="ctot" hidden></div>
+  <div id="cform">
+    <label>Tu nombre<input type="text" id="cname" autocomplete="name"></label>
+    <fieldset class="when"><legend>¿Lo necesitas antes de alguna fecha especial?</legend>
+      <div class="seg" id="cwhen"><button type="button" data-w="fecha">Sí</button><button type="button" data-w="no">No</button></div>
+      <input type="date" id="cdate" hidden>
+      <p class="wmsg" id="wmsg" hidden></p>
+      <p class="note">Cada pieza la hago a mano, así me organizo para que te llegue a tiempo. Necesito al menos 6 días para prepararla.</p></fieldset>
+    <label>¿Algo que quieras contarme? (opcional)<textarea id="cnote" placeholder="Si es un regalo, una ocasión especial…"></textarea></label>
+    <div class="steps">
+      <p class="st"><b>Enviar por Instagram</b><br>Instagram no permite escribir el mensaje por ti. Al pulsar el botón se copia solo: en el chat, mantén pulsado y elige <b>Pegar</b>.</p>
+      <label>Tu mensaje<textarea id="cmsg" readonly></textarea></label>
+      <div class="row"><a class="btn main" id="sendIG" href="https://ig.me/m/bygadeba">Copiar y abrir Instagram</a><button class="btn" id="copyTxt">Solo copiar</button></div>
+      <p class="note">Al enviar tu pedido aceptas las <a href="#info" data-info="1">condiciones de venta</a>.</p>
+      <p class="st"><b>O por email</b><br>Se abre Gmail con el mensaje ya escrito a bygadeba@gmail.com.</p>
+      <div class="row"><a class="btn" id="sendMail" href="#">Enviar por email</a></div>
+    </div>
+  </div>
+</div></dialog>
+<dialog id="sdlg"><div class="form">
+  <button class="btn x" id="sclose" aria-label="Cerrar">✕</button>
+  <h3>Carrito compartido</h3>
+  <div id="sitems"></div>
+  <div class="row end"><span class="sp"></span><button class="btn" id="sadd">Copiar a mi pedido</button><button class="btn main" id="sok">Ver catálogo</button></div>
+</div></dialog>
+<div id="ebar" hidden><div class="wrap">
+  <span class="msg" id="emsg"></span>
+  <button class="btn" id="addBtn">+ Añadir pieza</button>
+  <button class="btn" id="txtBtn">Textos</button>
+  <button class="btn" id="undoBtn">Descartar cambios</button>
+  <button class="btn main" id="saveBtn">Guardar y publicar</button>
+</div></div>
+
+<dialog id="pdlg"><form class="form" id="pform" method="dialog">
+  <h3 id="ptitle">Editar pieza</h3>
+  <div class="pform">
+    <div class="pic"><div id="ppic"></div>
+      <span class="btn filebtn">Cambiar foto<input type="file" id="pfile" accept="image/*"></span>
+      <p class="note">Mejor con fondo blanco o sin fondo.</p>
+      <div id="ppic2" class="worn"></div>
+      <span class="btn filebtn">Foto puesta<input type="file" id="pfile2" accept="image/*"></span>
+      <button type="button" class="btn" id="pdel2">Quitar foto puesta</button>
+      <p class="note">Opcional: la pieza puesta. Sale al pasar el ratón y en el detalle.</p></div>
+    <div style="display:grid;gap:14px">
+      <label>Nombre (ciudad)<input type="text" id="pname" required></label>
+      <label>Subtítulo (en minúscula bajo el nombre)<input type="text" id="psub" placeholder="p. ej. gota roja"></label>
+      <label>Descripción<textarea id="pdesc"></textarea></label>
+      <fieldset id="ptipo"><legend>Tipo</legend></fieldset>
+      <fieldset id="pocc"><legend>Ocasión</legend></fieldset>
+      <fieldset id="pmetal"><legend>Metal</legend>
+        <label><input type="radio" name="pm" value="d"> Dorado</label><label><input type="radio" name="pm" value="p"> Plateado</label><label><input type="radio" name="pm" value="b"> Dorado o plateado (se hace en los dos)</label></fieldset>
+      <label>Precio (€)<input type="number" id="pprice" min="0" step="0.5" inputmode="decimal" placeholder="p. ej. 8 (vacío = sin precio)"></label>
+      <label>Estado<select id="pstatus"><option value="ok">Disponible</option><option value="nostock">Sin stock ahora (se puede pedir, tardo más)</option><option value="sold">Vendida (se ve con etiqueta)</option><option value="off">Oculta (solo la ves tú)</option></select></label>
+    </div>
+  </div>
+  <div class="row end">
+    <button type="button" class="btn warn" id="pdel">Eliminar</button>
+    <button type="button" class="btn" id="pup" title="Mover antes">← Mover</button>
+    <button type="button" class="btn" id="pdown" title="Mover después">Mover →</button>
+    <span class="sp"></span>
+    <button type="button" class="btn" id="pcancel">Cancelar</button>
+    <button type="submit" class="btn main" id="pok">Aplicar</button>
+  </div>
+</form></dialog>
+
+<dialog id="tdlg"><form class="form" id="tform" method="dialog">
+  <h3>Textos de la web</h3>
+  <label>Título (H1)<input type="text" id="t_h1"></label>
+  <label>Subtítulo (H2)<input type="text" id="t_h2"></label>
+  <label>Título de "Cómo funciona"<input type="text" id="t_howTitle"></label>
+  <label>Frase bajo el título<input type="text" id="t_howLead"></label>
+  <div id="topts" style="display:grid;gap:14px"></div>
+  <div class="row end"><span class="sp"></span><button type="button" class="btn" id="tcancel">Cancelar</button><button type="submit" class="btn main">Aplicar</button></div>
+</form></dialog>
+<div id="toast" hidden></div>`;
+
+/* ---------- vista pública ---------- */
+const desc=p=>[...p.tags.map(t=>TL[t]).filter(Boolean),p.metal=='b'?'':(ML[p.metal]||'Dorado')].filter(Boolean).join(' · ');
+const metalLine=p=>p.metal=='b'?'Disponible en dorado y plateado':'';
+function renderTexts(){
+  $('h1').textContent=D.h1;$('h2').textContent=D.h2;$('howTitle').textContent=D.howTitle;$('howLead').textContent=D.howLead;
+  $('opts').innerHTML=D.opts.map(o=>`<div class="opt"><span class="n">${esc(o.label)}</span><h3>${esc(o.title)}</h3><p class="big">${esc(o.big)}</p><p>${esc(o.text)}</p><a href="${DM}">Escribir a @bygadeba</a></div>`).join('');
+}
+$('chipsT').innerHTML=[['','Todos'],...TIPO].map(([k,l])=>`<button data-t="${k}">${l}</button>`).join('');
+$('chipsO').innerHTML=[['','Todas'],...OCC].map(([k,l])=>`<button data-o="${k}">${l}</button>`).join('');
+$('metal').insertAdjacentHTML('beforeend',MET.map(([k,l])=>`<button data-m="${k}">${l}</button>`).join(''));
+function render(){
+  list=D.pieces.map((p,i)=>({p,i})).filter(({p})=>(editing||p.status!='off')&&(!tipo||p.tags.includes(tipo))&&(!occ||p.tags.includes(occ))&&(!met||p.metal==met||p.metal=='b'));
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==tipo));
+  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o==occ));
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==met));
+  $('count').textContent=list.length+(list.length==1?' pieza':' piezas');
+  $('grid').innerHTML=list.length?list.map(({p},k)=>`<div class="card ${p.status=='sold'?'sold':''} ${p.status=='off'?'off':''}"><div class="ph" data-k="${k}">${p.status!='ok'?`<span class="badge ${p.status}">${ST[p.status]}</span>`:''}<div class="trk">${[p.img,p.img2].filter(x=>safeImg(x)).map((u,j)=>`<img loading="lazy" class="${j?'worn':''}" src="${esc(safeImg(u))}" alt="${esc(p.name)}${j?' puesto':''}">`).join('')}</div>${safeImg(p.img2)?`<div class="dots"><i class="on"></i><i></i></div><button class="arr prev" aria-label="Foto anterior">‹</button><button class="arr next" aria-label="Foto siguiente">›</button>`:''}</div><button class="open" data-k="${k}"><h3>${esc(p.name)}</h3>${p.sub?`<small class="sub">${esc(p.sub.toLowerCase())}</small>`:''}${hasP(p)?`<span class="price">${eur(p.price)}</span>`:''}<small>${esc(desc(p))}</small></button>${canBuy(p)&&!editing?`<button class="qadd" data-a="${k}" aria-label="Añadir ${esc(p.name)} a mi pedido" title="Añadir a mi pedido"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11.5v5M9.5 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`:''}</div>`).join(''):'<p class="empty">No hay piezas en esta categoría ahora mismo.</p>';
+}
+function fromHash(){const h=location.hash.slice(1);if(h.startsWith('pedido--'))return;if(TIPO.some(c=>c[0]==h)){tipo=h;occ='';render()}else if(OCC.some(c=>c[0]==h)){occ=h;tipo='';render()}else if(!h||h=='todo'){render()}}
+function setHash(){const h=tipo&&!occ?tipo:occ&&!tipo?occ:'';history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
+$('chipsT').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tipo=b.dataset.t;setHash();render()};
+$('chipsO').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;occ=b.dataset.o;setHash();render()};
+$('metal').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;met=b.dataset.m;render()};
+const dlg=$('dlg');
+let selMetal='d';
+function setImg(i){const p=list[cur].p;const ims=[p.img,p.img2].filter(x=>safeImg(x));curImg=Math.min(i,ims.length-1);$('dimg').src=safeImg(ims[curImg]);$('dimg').alt=p.name+(curImg?' puesto':'');$('dimg').classList.toggle('worn',curImg==1);$('dthumbs').innerHTML=ims.length>1?ims.map((u,j)=>`<button data-im="${j}" aria-pressed="${j==curImg}" aria-label="${j?'Puesto':'Detalle'}"><img src="${esc(safeImg(u))}" alt=""><span>${j?'Puesto':'Detalle'}</span></button>`).join(''):''}
+$('dthumbs').onclick=e=>{const b=e.target.closest('[data-im]');if(b)setImg(+b.dataset.im)};
+function show(k){cur=(k+list.length)%list.length;const p=list[cur].p;setImg(0);$('dname').textContent=p.name;$('dsub').textContent=(p.sub||'').toLowerCase();$('dtags').textContent=desc(p)+(p.status=='sold'?' · Vendida':'')+(metalLine(p)?'. '+metalLine(p):'');$('ddesc').textContent=p.desc;$('dprice').textContent=hasP(p)?eur(p.price):'';$('dstock').hidden=p.status!='nostock';drawAdd(p)}
+$('grid').onclick=e=>{const a=e.target.closest('.qadd');if(a){quickAdd(+a.dataset.a,a);return}const ar=e.target.closest('.arr');if(ar){const t=ar.parentNode.querySelector('.trk');t.scrollBy({left:(ar.classList.contains('next')?1:-1)*t.clientWidth,behavior:'smooth'});return}const c=e.target.closest('.open,.ph');if(!c)return;const k=+c.dataset.k;if(editing)openPiece(list[k].i);else{show(k);dlg.showModal()}};
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('close').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
+dlg.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
+window.addEventListener('hashchange',fromHash);
+$('grid').addEventListener('scroll',e=>{const t=e.target;if(!t.classList||!t.classList.contains('trk'))return;const i=Math.round(t.scrollLeft/t.clientWidth);t.parentNode.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j==i))},true);
+const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').getBoundingClientRect().bottom+'px');addEventListener('scroll',setHH,{passive:true});addEventListener('resize',setHH);
+$('burger').onclick=()=>{setHH();const o=document.body.classList.toggle('menu');$('burger').setAttribute('aria-expanded',o)};
+$('navlinks').onclick=e=>{if(e.target.closest('a'))document.body.classList.remove('menu')};
+renderTexts();fromHash();
+{const f=(D.feed||[]).filter(u=>safeImg(u));$('iggrid').innerHTML=f.length?f.map(u=>`<a href="${IG}" aria-label="Publicación de @bygadeba en Instagram"><img loading="lazy" class="worn" src="${esc(safeImg(u))}" alt="Publicación de @bygadeba"></a>`).join(''):''}
+/* información legal */
+{const L=D.legal||[];
+ $('flegal').innerHTML=L.map((x,i)=>`<a href="#info" data-info="${i}">${esc(x.t)}</a>`).join('');
+ $('ltabs').innerHTML=L.map((x,i)=>`<button data-li="${i}">${esc(x.t)}</button>`).join('');
+ const showL=i=>{$('ltabs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('lbody').innerHTML=(L[i]?.p||[]).map(t=>t.startsWith('## ')?`<h4>${esc(t.slice(3))}</h4>`:t.startsWith('- ')?`<p class="li">${esc(t.slice(2))}</p>`:`<p>${esc(t)}</p>`).join('');$('lbody').scrollTop=0};
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-info]');if(!a)return;e.preventDefault();document.body.classList.remove('menu');if(!$('idlg').open)$('idlg').showModal();showL(+a.dataset.info)});
+ $('ltabs').onclick=e=>{const b=e.target.closest('[data-li]');if(b)showL(+b.dataset.li)};
+ $('iclose').onclick=()=>$('idlg').close();$('idlg').onclick=e=>{if(e.target==$('idlg'))$('idlg').close()};}
+
+/* ---------- pedido ---------- */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('bgd-cart')||'[]')}catch(e){}
+const saveCart=()=>{try{localStorage.setItem('bgd-cart',JSON.stringify(cart))}catch(e){};$('cartN').textContent=cart.reduce((s,c)=>s+c.q,0)};
+const byId=id=>D.pieces.find(p=>p.id==id);
+cart=cart.filter(c=>byId(c.id));saveCart();
+function drawAdd(p){
+  const can=canBuy(p);$('addbox').hidden=!can;$('addok').hidden=true;
+  selMetal=p.metal=='p'?'p':'d';
+  $('dmetal').innerHTML=p.metal=='b'?['d','p'].map(m=>`<button data-sm="${m}" aria-pressed="${m==selMetal}">${m=='d'?'Dorado':'Plateado'}</button>`).join(''):'';
+}
+$('dmetal').onclick=e=>{const b=e.target.closest('[data-sm]');if(!b)return;selMetal=b.dataset.sm;$('dmetal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))};
+$('addCart').onclick=()=>{
+  const p=list[cur].p;const c=cart.find(c=>c.id==p.id&&c.m==selMetal);
+  if(c)c.q++;else cart.push({id:p.id,m:selMetal,q:1});saveCart();
+  $('addok').textContent='Añadido. Lo tienes en "Mi pedido", arriba.';$('addok').hidden=false;
+};
+const SITE=location.origin+location.pathname;
+const cartCode=()=>'pedido--'+cart.map(c=>c.id+'-'+c.m+c.q).join('--');
+function quickAdd(k,btn){
+  const p=list[k].p,m=p.metal=='p'?'p':'d';const c=cart.find(c=>c.id==p.id&&c.m==m);
+  if(c)c.q++;else cart.push({id:p.id,m,q:1});saveCart();
+  btn.classList.add('ok');setTimeout(()=>btn.classList.remove('ok'),1200);
+  toast(p.metal=='b'?`${p.name} añadido en dorado. Puedes cambiarlo a plateado en "Mi pedido".`:`${p.name} añadido a tu pedido.`);
+}
+function orderText(){
+  const n=$('cname').value.trim(),note=$('cnote').value.trim();
+  const L=['¡Hola! Te envío mi carrito de ByGadeba:',''];
+  cart.forEach(c=>{const p=byId(c.id);L.push(`• ${p.name} (${c.m=='p'?'plateado':'dorado'})${c.q>1?' × '+c.q:''}${hasP(p)?' · '+eur(p.price*c.q):''}${p.status=='nostock'?' (sin stock ahora)':''}`)});
+  const t=cartTotal();if(t.sum)L.push('',`Total: ${eur(t.sum)}${t.missing?' + piezas sin precio':''} (sin envío)`);
+  const w=whenText();if(when=='no')L.push('','No lo necesito para ninguna fecha especial.');else if(w)L.push('','Lo necesito para el '+w+'.');
+  if(note)L.push('',note);
+  if(n)L.push('',n);
+  return L.join('\n');
+}
+function cartTotal(){let sum=0,missing=0;cart.forEach(c=>{const p=byId(c.id);if(hasP(p))sum+=p.price*c.q;else missing++});return{sum,missing}}
+function drawCart(){
+  $('cform').hidden=!cart.length;
+  $('citems').innerHTML=cart.length?cart.map((c,i)=>{const p=byId(c.id);return `<div class="citem"><img src="${esc(safeImg(p.img))}" alt=""><div><b>${esc(p.name)}</b>${hasP(p)?`<small class="cpr">${eur(p.price*c.q)}${p.status=='nostock'?' · <span class="ns">sin stock ahora</span>':''}</small>`:(p.status=='nostock'?'<small class="cpr"><span class="ns">sin stock ahora</span></small>':'')}${p.metal=='b'?`<div class="seg sm">${['d','p'].map(m=>`<button data-cm="${i}" data-m2="${m}" aria-pressed="${c.m==m}">${m=='d'?'Dorado':'Plateado'}</button>`).join('')}</div>`:`<small>${c.m=='p'?'Plateado':'Dorado'}</small>`}</div><div class="qty"><button class="btn" data-q="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${c.q}</span><button class="btn" data-q="${i}" data-d="1" aria-label="Añadir uno">+</button></div></div>`}).join(''):'<p class="empty">Todavía no has añadido nada. Pulsa la bolsita de cualquier pieza del catálogo para añadirla.</p>';
+  {const t=cartTotal();$('ctot').hidden=!cart.length||!t.sum;$('ctot').innerHTML=`<span>Total</span><b>${eur(t.sum)}${t.missing?' + piezas sin precio':''}</b><small>Envío aparte</small>`}
+  updLinks();
+}
+function updLinks(){const t=orderText();$('cmsg').value=t;$('sendMail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(MAIL)+'&su='+encodeURIComponent('Pedido ByGadeba')+'&body='+encodeURIComponent(t)}
+$('citems').onclick=e=>{const mb=e.target.closest('[data-cm]');if(mb){const i=+mb.dataset.cm,c=cart[i],m=mb.dataset.m2;const o=cart.find((x,j)=>j!=i&&x.id==c.id&&x.m==m);if(o){o.q+=c.q;cart.splice(i,1)}else c.m=m;saveCart();drawCart();return}
+  const b=e.target.closest('[data-q]');if(!b)return;const c=cart[+b.dataset.q];c.q+=+b.dataset.d;if(c.q<1)cart.splice(+b.dataset.q,1);saveCart();drawCart()};
+['cname','cnote'].forEach(id=>$(id).oninput=updLinks);
+let when='';
+function whenText(){if(!when)return '';if(when=='no')return 'sin fecha especial';const v=$('cdate').value;if(!v)return '';const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-ES',{day:'numeric',month:'long'})}
+$('cwhen').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;when=when==b.dataset.w?'':b.dataset.w;$('cwhen').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.w==when));$('cdate').hidden=when!='fecha';$('wmsg').hidden=!when;$('wmsg').textContent=when=='no'?'¡Perfecto! En cuanto reciba tu pedido me pondré en contacto contigo para prepararlo y entregártelo lo antes posible.':when=='fecha'?'¡Genial! Elige la fecha y la tendré en cuenta para que te llegue a tiempo.':'';if(when=='fecha'){const t=new Date();t.setDate(t.getDate()+6);$('cdate').min=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;$('cdate').focus()}updLinks()};
+$('cdate').onchange=updLinks;
+async function copyOrder(){try{await navigator.clipboard.writeText(orderText());return true}catch(e){return false}}
+$('sendIG').onclick=()=>{try{navigator.clipboard.writeText(orderText()).catch(()=>{})}catch(e){};toast('Mensaje copiado: en el chat mantén pulsado y elige Pegar.',8000)};
+$('copyTxt').onclick=async()=>{if(await copyOrder()){$('copyTxt').textContent='✓ Copiado';setTimeout(()=>$('copyTxt').textContent='Solo copiar',2500)}else{$('cmsg').focus();$('cmsg').select();toast('Selecciona el texto del mensaje y cópialo a mano.')}};
+$('cartBtn').onclick=()=>{drawCart();$('cdlg').showModal()};
+$('cclose').onclick=()=>$('cdlg').close();
+$('cdlg').onclick=e=>{if(e.target==$('cdlg'))$('cdlg').close()};
+/* carrito compartido por enlace: #pedido--id-d1--id-p2 */
+let shared=[];
+function showShared(){
+  const h=location.hash.slice(1);if(!h.startsWith('pedido--'))return;
+  shared=h.slice(8).split('--').map(t=>{const m=t.match(/^(.+)-([dp])(\d+)$/);return m&&byId(m[1])?{id:m[1],m:m[2],q:Math.min(99,+m[3]||1)}:null}).filter(Boolean);
+  if(!shared.length)return;
+  $('sitems').innerHTML=shared.map(c=>{const p=byId(c.id);return `<div class="citem"><img src="${esc(safeImg(p.img))}" alt=""><div><b>${esc(p.name)}</b><small>${c.m=='p'?'Plateado':'Dorado'}${p.status=='sold'?' · Vendida':''}</small></div><div class="qty"><span>× ${c.q}</span></div></div>`}).join('');
+  $('sdlg').showModal();
+}
+$('sclose').onclick=$('sok').onclick=()=>{$('sdlg').close();history.replaceState(null,'',location.pathname+location.search)};
+$('sadd').onclick=()=>{shared.forEach(s=>{const c=cart.find(c=>c.id==s.id&&c.m==s.m);if(c)c.q=Math.max(c.q,s.q);else cart.push({...s})});saveCart();$('sdlg').close();history.replaceState(null,'',location.pathname+location.search);toast('Añadido a tu pedido.')};
+window.addEventListener('hashchange',showShared);
+showShared();
+
+/* ---------- modo edición ---------- */
+function toast(t,ms=3500){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,ms)}
+function mark(){dirty++;updBar();render();renderTexts()}
+function updBar(){$('emsg').textContent=dirty?`Modo edición · ${dirty} ${dirty==1?'cambio':'cambios'} sin publicar`:'Modo edición · pulsa una pieza para editarla';$('saveBtn').disabled=!dirty;$('undoBtn').disabled=!dirty}
+function setEditing(on){editing=on;document.body.classList.toggle('editing',on);$('ebar').hidden=!on;$('editBtn').textContent=on?'Salir de edición':'Editar';updBar();render()}
+$('editBtn').onclick=()=>{if(editing&&dirty&&!window.__leave){toast('Tienes cambios sin publicar: guárdalos o descártalos antes de salir.');return}setEditing(!editing)};
+$('undoBtn').onclick=()=>{D=structuredClone(DATA);dirty=0;updBar();render();renderTexts();toast('Cambios descartados')};
+
+$('ptipo').insertAdjacentHTML('beforeend',TIPO.map(([k,l])=>`<label><input type="checkbox" value="${k}"> ${l}</label>`).join(''));
+$('pocc').insertAdjacentHTML('beforeend',OCC.map(([k,l])=>`<label><input type="checkbox" value="${k}"> ${l}</label>`).join(''));
+function picPreview(src){$('ppic').innerHTML=src?`<img src="${esc(src)}" alt="">`:'Sin foto todavía'}
+function picPreview2(src){$('ppic2').innerHTML=src?`<img src="${esc(src)}" alt="">`:'Sin foto puesta';$('pdel2').hidden=!src}
+function openPiece(i){
+  editIdx=i;pendingImg=null;pendingImg2=undefined;const p=i>=0?D.pieces[i]:{name:'',desc:'',tags:[],metal:'d',status:'ok',img:''};
+  $('ptitle').textContent=i>=0?'Editar pieza':'Nueva pieza';
+  $('pname').value=p.name;$('psub').value=p.sub||'';$('pdesc').value=p.desc;$('pstatus').value=p.status;$('pprice').value=hasP(p)?p.price:'';
+  document.querySelectorAll('#ptipo input,#pocc input').forEach(c=>c.checked=p.tags.includes(c.value));
+  $('pmetal').querySelectorAll('input').forEach(r=>r.checked=r.value==p.metal);
+  picPreview(safeImg(p.img));$('pfile').value='';picPreview2(safeImg(p.img2));$('pfile2').value='';
+  $('pdel').hidden=$('pup').hidden=$('pdown').hidden=i<0;
+  $('pdlg').showModal();
+}
+$('addBtn').onclick=()=>openPiece(-1);
+$('pcancel').onclick=()=>$('pdlg').close();
+
+/* foto: se ajusta a 4:5 con fondo blanco y se sube */
+async function prepImage(file){
+  const bmp=await createImageBitmap(file);
+  const W=720,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  const s=Math.min(W*.92/bmp.width,H*.92/bmp.height);const w=bmp.width*s,h=bmp.height*s;
+  x.drawImage(bmp,(W-w)/2,(H-h)/2,w,h);
+  return await new Promise(r=>c.toBlob(r,'image/webp',.82));
+}
+$('pfile').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  $('ppic').textContent='Preparando foto…';$('pok').disabled=true;
+  try{const blob=await prepImage(f);pendingImg=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(blob)});picPreview(pendingImg)}
+  catch(err){picPreview(editIdx>=0?safeImg(D.pieces[editIdx].img):'');toast('No se ha podido subir la foto: '+(err?.message||'inténtalo otra vez'))}
+  finally{$('pok').disabled=false}
+};
+async function prepWorn(file){
+  const bmp=await createImageBitmap(file);
+  const W=720,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const s=Math.max(W/bmp.width,H/bmp.height);const w=bmp.width*s,h=bmp.height*s;
+  x.drawImage(bmp,(W-w)/2,(H-h)/2,w,h);
+  return await new Promise(r=>c.toBlob(r,'image/webp',.85));
+}
+$('pfile2').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  $('ppic2').textContent='Preparando foto…';$('pok').disabled=true;
+  try{const blob=await prepWorn(f);pendingImg2=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(blob)});picPreview2(pendingImg2)}
+  catch(err){picPreview2(editIdx>=0?safeImg(D.pieces[editIdx].img2):'');toast('No se ha podido preparar la foto: '+(err?.message||'inténtalo otra vez'))}
+  finally{$('pok').disabled=false}
+};
+$('pdel2').onclick=()=>{pendingImg2='';picPreview2('')};
+$('pform').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('pname').value.trim();if(!name){$('pname').focus();return}
+  const tags=[...document.querySelectorAll('#ptipo input:checked,#pocc input:checked')].map(c=>c.value);
+  const metal=$('pmetal').querySelector('input:checked')?.value||'d';
+  if(editIdx<0&&!pendingImg){toast('Añade una foto para la pieza nueva.');return}
+  const base=editIdx>=0?D.pieces[editIdx]:{id:'p'+Date.now().toString(36)};
+  const p={...base,name,sub:$('psub').value.trim(),desc:$('pdesc').value.trim(),tags,metal,status:$('pstatus').value,img:pendingImg||base.img};{const v=parseFloat(($('pprice').value||'').replace(',','.'));if(v>0)p.price=v;else delete p.price}
+  if(pendingImg2!==undefined){if(pendingImg2)p.img2=pendingImg2;else delete p.img2}
+  if(editIdx>=0)D.pieces[editIdx]=p;else D.pieces.unshift(p);
+  $('pdlg').close();mark();
+};
+function move(d){const j=editIdx+d;if(j<0||j>=D.pieces.length)return;const a=D.pieces;[a[editIdx],a[j]]=[a[j],a[editIdx]];editIdx=j;mark();toast('Pieza movida '+(d<0?'antes':'después'),1500)}
+$('pup').onclick=()=>move(-1);$('pdown').onclick=()=>move(1);
+$('pdel').onclick=()=>{
+  if($('pdel').dataset.sure!='1'){$('pdel').dataset.sure='1';$('pdel').textContent='¿Seguro? Pulsa otra vez';setTimeout(()=>{$('pdel').dataset.sure='';$('pdel').textContent='Eliminar'},4000);return}
+  $('pdel').dataset.sure='';$('pdel').textContent='Eliminar';
+  D.pieces.splice(editIdx,1);$('pdlg').close();mark();toast('Pieza eliminada. Si te equivocas, pulsa "Descartar cambios".');
+};
+
+/* textos */
+const OF=[['label','Etiqueta'],['title','Pregunta'],['big','Frase destacada'],['text','Texto']];
+$('txtBtn').onclick=()=>{
+  ['h1','h2','howTitle','howLead'].forEach(k=>$('t_'+k).value=D[k]);
+  $('topts').innerHTML=D.opts.map((o,i)=>`<fieldset style="display:grid;gap:10px"><legend>Opción ${i+1}</legend>${OF.map(([k,l])=>`<label style="color:var(--soft)">${l}<input type="text" data-o="${i}" data-k="${k}" value="${esc(o[k])}"></label>`).join('')}</fieldset>`).join('');
+  $('tdlg').showModal();
+};
+$('tcancel').onclick=()=>$('tdlg').close();
+$('tform').onsubmit=e=>{
+  e.preventDefault();
+  ['h1','h2','howTitle','howLead'].forEach(k=>D[k]=$('t_'+k).value.trim());
+  $('topts').querySelectorAll('input').forEach(inp=>D.opts[+inp.dataset.o][inp.dataset.k]=inp.value.trim());
+  $('tdlg').close();mark();
+};
+
+/* publicar: se reescribe index.html con los datos nuevos */
+function buildDoc(data){
+  const json=JSON.stringify(data).replace(/</g,'\\u003c');
+  const css=document.getElementById('css').textContent;
+  const code=document.getElementById('code').textContent;
+  return HEAD+'<style id="css">'+css+'</style>\n</head>\n<body>\n<div id="app"></div>\n<script type="application/json" id="data">'+json+'<\/script>\n<script id="code">'+code+'<\/script>\n</body>\n</html>\n';
+}
+if(STATIC)$('saveBtn').textContent='Descargar catalogo.json';
+function downloadData(){
+  const blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='catalogo.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('Descargado. Sustituye datos/catalogo.json por este archivo y vuelve a desplegar la web.',9000);
+}
+$('saveBtn').onclick=async()=>{
+  if(STATIC){downloadData();return}
+  if(!artifactNS){toast('No se puede publicar desde aquí.');return}
+  $('saveBtn').disabled=true;$('emsg').textContent='Publicando…';
+  try{await artifactNS.publish(buildDoc(D));window.__leave=true;toast('Publicado. La web se recarga con los cambios.')}
+  catch(err){
+    const c=err?.code||err?.name||'';
+    toast(c=='conflict'?'La web se había cambiado en otro sitio; se recarga con la última versión.':'No se ha podido publicar: '+(err?.message||'inténtalo otra vez'),6000);
+    updBar();
+  }
+};
+
+/* solo quien puede editar ve el botón */
+if(STATIC&&/[?&#]editar\b/.test(location.search+location.hash))$('editBtn').hidden=false;
+(async()=>{if(STATIC)return;
+  try{
+    const u=await claude.use('user');
+    const can=(await u?.canEdit())??false;
+    if(!can)return;
+    artifactNS=await claude.use('artifact');
+    if(artifactNS)$('editBtn').hidden=false;
+  }catch(e){}
+})();
+}
