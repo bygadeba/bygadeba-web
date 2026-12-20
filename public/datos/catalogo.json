@@ -1129,24 +1129,24 @@
   ],
   "looks": [
     {
-      "id": "candelabro-rojo",
-      "img": "imagenes/piezas/sevilla-rojo-puesto.webp"
-    },
-    {
-      "id": "luna-perla",
-      "img": "imagenes/piezas/paris-puesto.webp"
+      "id": "petalos-nacar",
+      "img": "imagenes/piezas/venecia-puesto-3.webp"
     },
     {
       "id": "bali-concha",
       "img": "imagenes/piezas/bali-puesto.webp"
     },
     {
-      "id": "aros-jade",
-      "img": "imagenes/piezas/kioto-puesto.webp"
+      "id": "lentejuelas",
+      "img": "imagenes/piezas/monaco-puesto.webp"
     },
     {
-      "id": "petalos-nacar",
-      "img": "imagenes/piezas/venecia-puesto-2.webp"
+      "id": "cuarzo-ondulado",
+      "img": "imagenes/piezas/salamanca-puesto.webp"
+    },
+    {
+      "id": "cascada-plata",
+      "img": "imagenes/piezas/santorini-puesto.webp"
     }
   ]
 }
