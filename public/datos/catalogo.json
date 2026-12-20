@@ -220,7 +220,8 @@
       "metal": "b",
       "status": "ok",
       "sub": "Candelabro rojo",
-      "price": 12
+      "price": 12,
+      "img2": "imagenes/piezas/sevilla-rojo-puesto.webp"
     },
     {
       "id": "ambar",
@@ -361,7 +362,8 @@
       "metal": "d",
       "status": "ok",
       "img": "imagenes/piezas/jaipur.webp",
-      "price": 8
+      "price": 8,
+      "img2": "imagenes/piezas/jaipur-puesto.webp"
     },
     {
       "id": "bali-concha",
@@ -424,7 +426,12 @@
       "metal": "b",
       "status": "ok",
       "sub": "Pétalos de nácar",
-      "price": 8
+      "price": 8,
+      "img2": [
+        "imagenes/piezas/venecia-puesto.webp",
+        "imagenes/piezas/venecia-puesto-2.webp",
+        "imagenes/piezas/venecia-puesto-3.webp"
+      ]
     },
     {
       "id": "granate-ondulado",
@@ -453,7 +460,8 @@
       "metal": "b",
       "status": "ok",
       "sub": "Ondulado claro",
-      "price": 8
+      "price": 8,
+      "img2": "imagenes/piezas/salamanca-puesto.webp"
     },
     {
       "id": "ojo-tigre",
@@ -587,7 +595,8 @@
       "metal": "b",
       "status": "ok",
       "sub": "Eslabón y nácar",
-      "price": 8
+      "price": 8,
+      "img2": "imagenes/piezas/viena-puesto.webp"
     },
     {
       "id": "gota-nacar",
@@ -751,7 +760,8 @@
       "metal": "b",
       "status": "ok",
       "sub": "Cascada plateada",
-      "price": 12
+      "price": 12,
+      "img2": "imagenes/piezas/santorini-puesto.webp"
     },
     {
       "id": "espiga",
@@ -766,7 +776,11 @@
       "metal": "b",
       "status": "ok",
       "sub": "Espiga",
-      "price": 8
+      "price": 8,
+      "img2": [
+        "imagenes/piezas/atenas-puesto.webp",
+        "imagenes/piezas/atenas-puesto-2.webp"
+      ]
     },
     {
       "id": "aros-jade",
@@ -813,7 +827,8 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-amsterdam.webp",
       "sub": "Pulsera y pendientes de perlas",
-      "price": 15
+      "price": 15,
+      "img2": "imagenes/piezas/viena-puesto.webp"
     },
     {
       "id": "collar-concha-coral",
