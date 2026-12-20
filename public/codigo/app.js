@@ -16,6 +16,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safeImg=u=>typeof u=='string'&&(/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)||/^imagenes\/[a-z0-9\-\/]+\.(webp|png|jpg)$/.test(u))?u:'';
 const STATIC=typeof window.claude=='undefined';
 const $=id=>document.getElementById(id);
+const imgsOf=p=>[p.img,...(Array.isArray(p.img2)?p.img2:[p.img2])].filter(x=>safeImg(x));
+const img2First=p=>Array.isArray(p.img2)?p.img2[0]:p.img2;
 let tipo='',occ='',met='',list=[],cur=0,editing=false,dirty=0,editIdx=-1,pendingImg=null,pendingImg2,curImg=0;
 let artifactNS=null,assetsNS=null;
 
@@ -160,7 +162,7 @@ function render(){
   document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o==occ));
   document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==met));
   $('count').textContent=list.length+(list.length==1?' pieza':' piezas');
-  $('grid').innerHTML=list.length?list.map(({p},k)=>`<div class="card ${p.status=='sold'?'sold':''} ${p.status=='off'?'off':''}"><div class="ph" data-k="${k}">${p.status!='ok'?`<span class="badge ${p.status}">${ST[p.status]}</span>`:''}<div class="trk">${[p.img,p.img2].filter(x=>safeImg(x)).map((u,j)=>`<img loading="lazy" class="${j?'worn':''}" src="${esc(safeImg(u))}" alt="${esc(p.name)}${j?' puesto':''}">`).join('')}</div>${safeImg(p.img2)?`<div class="dots"><i class="on"></i><i></i></div><button class="arr prev" aria-label="Foto anterior">‹</button><button class="arr next" aria-label="Foto siguiente">›</button>`:''}</div><button class="open" data-k="${k}"><h3>${esc(p.name)}</h3>${p.sub?`<small class="sub">${esc(p.sub.toLowerCase())}</small>`:''}${hasP(p)?`<span class="price">${eur(p.price)}</span>`:''}<small>${esc(desc(p))}</small></button>${canBuy(p)&&!editing?`<button class="qadd" data-a="${k}" aria-label="Añadir ${esc(p.name)} a mi pedido" title="Añadir a mi pedido"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11.5v5M9.5 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`:''}</div>`).join(''):'<p class="empty">No hay piezas en esta categoría ahora mismo.</p>';
+  $('grid').innerHTML=list.length?list.map(({p},k)=>`<div class="card ${p.status=='sold'?'sold':''} ${p.status=='off'?'off':''}"><div class="ph" data-k="${k}">${p.status!='ok'?`<span class="badge ${p.status}">${ST[p.status]}</span>`:''}<div class="trk">${imgsOf(p).map((u,j)=>`<img loading="lazy" class="${j?'worn':''}" src="${esc(safeImg(u))}" alt="${esc(p.name)}${j?' puesto':''}">`).join('')}</div>${imgsOf(p).length>1?`<div class="dots">${imgsOf(p).map((_,j)=>`<i class="${j?'':'on'}"></i>`).join('')}</div><button class="arr prev" aria-label="Foto anterior">‹</button><button class="arr next" aria-label="Foto siguiente">›</button>`:''}</div><button class="open" data-k="${k}"><h3>${esc(p.name)}</h3>${p.sub?`<small class="sub">${esc(p.sub.toLowerCase())}</small>`:''}${hasP(p)?`<span class="price">${eur(p.price)}</span>`:''}<small>${esc(desc(p))}</small></button>${canBuy(p)&&!editing?`<button class="qadd" data-a="${k}" aria-label="Añadir ${esc(p.name)} a mi pedido" title="Añadir a mi pedido"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11.5v5M9.5 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`:''}</div>`).join(''):'<p class="empty">No hay piezas en esta categoría ahora mismo.</p>';
 }
 function fromHash(){const h=location.hash.slice(1);if(h.startsWith('pedido--'))return;if(TIPO.some(c=>c[0]==h)){tipo=h;occ='';render()}else if(OCC.some(c=>c[0]==h)){occ=h;tipo='';render()}else if(!h||h=='todo'){render()}}
 function setHash(){const h=tipo&&!occ?tipo:occ&&!tipo?occ:'';history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
@@ -169,7 +171,7 @@ $('chipsO').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;occ=b.
 $('metal').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;met=b.dataset.m;render()};
 const dlg=$('dlg');
 let selMetal='d';
-function setImg(i){const p=list[cur].p;const ims=[p.img,p.img2].filter(x=>safeImg(x));curImg=Math.min(i,ims.length-1);$('dimg').src=safeImg(ims[curImg]);$('dimg').alt=p.name+(curImg?' puesto':'');$('dimg').classList.toggle('worn',curImg==1);$('dthumbs').innerHTML=ims.length>1?ims.map((u,j)=>`<button data-im="${j}" aria-pressed="${j==curImg}" aria-label="${j?'Puesto':'Detalle'}"><img src="${esc(safeImg(u))}" alt=""><span>${j?'Puesto':'Detalle'}</span></button>`).join(''):''}
+function setImg(i){const p=list[cur].p;const ims=imgsOf(p);curImg=Math.min(i,ims.length-1);$('dimg').src=safeImg(ims[curImg]);$('dimg').alt=p.name+(curImg?' puesto':'');$('dimg').classList.toggle('worn',curImg>0);$('dthumbs').innerHTML=ims.length>1?ims.map((u,j)=>`<button data-im="${j}" aria-pressed="${j==curImg}" aria-label="${j?'Puesto':'Detalle'}"><img src="${esc(safeImg(u))}" alt=""${j?' class="worn"':''}><span>${j?(ims.length>2?'Puesto '+j:'Puesto'):'Detalle'}</span></button>`).join(''):''}
 $('dthumbs').onclick=e=>{const b=e.target.closest('[data-im]');if(b)setImg(+b.dataset.im)};
 function show(k){cur=(k+list.length)%list.length;const p=list[cur].p;setImg(0);$('dname').textContent=p.name;$('dsub').textContent=(p.sub||'').toLowerCase();$('dtags').textContent=desc(p)+(p.status=='sold'?' · Vendida':'')+(metalLine(p)?'. '+metalLine(p):'');$('ddesc').textContent=p.desc;$('dprice').textContent=hasP(p)?eur(p.price):'';$('dstock').hidden=p.status!='nostock';drawAdd(p)}
 $('grid').onclick=e=>{const a=e.target.closest('.qadd');if(a){quickAdd(+a.dataset.a,a);return}const ar=e.target.closest('.arr');if(ar){const t=ar.parentNode.querySelector('.trk');t.scrollBy({left:(ar.classList.contains('next')?1:-1)*t.clientWidth,behavior:'smooth'});return}const c=e.target.closest('.open,.ph');if(!c)return;const k=+c.dataset.k;if(editing)openPiece(list[k].i);else{show(k);dlg.showModal()}};
@@ -279,7 +281,7 @@ function openPiece(i){
   $('pname').value=p.name;$('psub').value=p.sub||'';$('pdesc').value=p.desc;$('pstatus').value=p.status;$('pprice').value=hasP(p)?p.price:'';
   document.querySelectorAll('#ptipo input,#pocc input').forEach(c=>c.checked=p.tags.includes(c.value));
   $('pmetal').querySelectorAll('input').forEach(r=>r.checked=r.value==p.metal);
-  picPreview(safeImg(p.img));$('pfile').value='';picPreview2(safeImg(p.img2));$('pfile2').value='';
+  picPreview(safeImg(p.img));$('pfile').value='';picPreview2(safeImg(img2First(p)));$('pfile2').value='';
   $('pdel').hidden=$('pup').hidden=$('pdown').hidden=i<0;
   $('pdlg').showModal();
 }
@@ -313,7 +315,7 @@ $('pfile2').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   $('ppic2').textContent='Preparando foto…';$('pok').disabled=true;
   try{const blob=await prepWorn(f);pendingImg2=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(blob)});picPreview2(pendingImg2)}
-  catch(err){picPreview2(editIdx>=0?safeImg(D.pieces[editIdx].img2):'');toast('No se ha podido preparar la foto: '+(err?.message||'inténtalo otra vez'))}
+  catch(err){picPreview2(editIdx>=0?safeImg(img2First(D.pieces[editIdx])):'');toast('No se ha podido preparar la foto: '+(err?.message||'inténtalo otra vez'))}
   finally{$('pok').disabled=false}
 };
 $('pdel2').onclick=()=>{pendingImg2='';picPreview2('')};
@@ -325,7 +327,7 @@ $('pform').onsubmit=e=>{
   if(editIdx<0&&!pendingImg){toast('Añade una foto para la pieza nueva.');return}
   const base=editIdx>=0?D.pieces[editIdx]:{id:'p'+Date.now().toString(36)};
   const p={...base,name,sub:$('psub').value.trim(),desc:$('pdesc').value.trim(),tags,metal,status:$('pstatus').value,img:pendingImg||base.img};{const v=parseFloat(($('pprice').value||'').replace(',','.'));if(v>0)p.price=v;else delete p.price}
-  if(pendingImg2!==undefined){if(pendingImg2)p.img2=pendingImg2;else delete p.img2}
+  if(pendingImg2!==undefined){if(pendingImg2)p.img2=Array.isArray(p.img2)?[pendingImg2,...p.img2.slice(1)]:pendingImg2;else delete p.img2}
   if(editIdx>=0)D.pieces[editIdx]=p;else D.pieces.unshift(p);
   $('pdlg').close();mark();
 };
