@@ -32,7 +32,8 @@ document.getElementById('app').innerHTML=`
 <section class="looks" id="looks" aria-label="Piezas puestas"></section>
 <section id="catalogo"><div class="wrap">
   <h2 class="sec">Catálogo</h2>
-  <div class="bar"><div class="frow"><span class="fl">Tipo</span><div class="chips" id="chipsT"></div></div><div class="frow"><span class="fl">Ocasión</span><div class="chips" id="chipsO"></div></div><div class="metal" id="metal"><span class="fl">Metal</span></div></div>
+  <div class="cats" id="chipsT" role="group" aria-label="Tipo de pieza"></div>
+  <div class="bar"><div class="frow"><span class="fl">Ocasión</span><div class="chips" id="chipsO"></div></div><div class="metal" id="metal"><span class="fl">Metal</span></div></div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -154,7 +155,7 @@ function renderTexts(){
   $('h1').textContent=D.h1;$('h2').textContent=D.h2;$('howTitle').textContent=D.howTitle;$('howLead').textContent=D.howLead;
   $('opts').innerHTML=D.opts.map(o=>`<div class="opt"><span class="n">${esc(o.label)}</span><h3>${esc(o.title)}</h3><p class="big">${esc(o.big)}</p><p>${esc(o.text)}</p><a href="${DM}">Escribir a @bygadeba</a></div>`).join('');
 }
-$('chipsT').innerHTML=[['','Todos'],...TIPO].map(([k,l])=>`<button data-t="${k}">${l}</button>`).join('');
+$('chipsT').innerHTML=[['','Ver todo'],...TIPO].map(([k,l])=>{const f=safeImg((D.tipoFotos||{})[k]);return `<button data-t="${k}"><span class="ci${f&&f.includes('pulsera-')?' prod':''}">${f?`<img loading="lazy" src="${esc(f)}" alt="">`:''}</span><span class="cl">${l}</span></button>`}).join('');
 $('chipsO').innerHTML=[['','Todas'],...OCC].map(([k,l])=>`<button data-o="${k}">${l}</button>`).join('');
 $('metal').insertAdjacentHTML('beforeend',MET.map(([k,l])=>`<button data-m="${k}">${l}</button>`).join(''));
 function renderLooks(){const L=(D.looks||[]).filter(x=>safeImg(x.img)&&D.pieces.some(p=>p.id==x.id&&p.status!='off'));$('looks').hidden=!L.length;$('looks').innerHTML=`<div class="lk">${L.map(x=>{const p=D.pieces.find(q=>q.id==x.id);return `<button data-look="${esc(x.id)}"><img loading="lazy" src="${esc(safeImg(x.img))}" alt="${esc(p.name)} puesto"><span>${esc(p.name)}</span></button>`}).join('')}</div>`}

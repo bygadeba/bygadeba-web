@@ -417,7 +417,7 @@
     {
       "id": "petalos-nacar",
       "img": "imagenes/piezas/venecia.webp",
-      "name": "Venecia",
+      "name": "Milán",
       "desc": "Gancho de acero inoxidable con una cascada de pétalos nacarados que reflejan la luz.",
       "tags": [
         "largos",
@@ -602,7 +602,7 @@
     {
       "id": "gota-nacar",
       "img": "imagenes/piezas/milan.webp",
-      "name": "Milán",
+      "name": "Venecia",
       "desc": "Gancho de acero inoxidable con una bola de nácar. El básico para todos los días.",
       "tags": [
         "cortos",
@@ -1148,5 +1148,14 @@
       "id": "cascada-plata",
       "img": "imagenes/piezas/santorini-puesto.webp"
     }
-  ]
+  ],
+  "tipoFotos": {
+    "": "imagenes/piezas/estambul-puesto.webp",
+    "largos": "imagenes/piezas/venecia-puesto-2.webp",
+    "aros": "imagenes/piezas/kioto-puesto.webp",
+    "cortos": "imagenes/piezas/viena-puesto.webp",
+    "collares": "imagenes/piezas/collar-roma-puesto.webp",
+    "pulseras": "imagenes/piezas/pulsera-mallorca.webp",
+    "conjuntos": "imagenes/piezas/lyon-puesto.webp"
+  }
 }
