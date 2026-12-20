@@ -158,7 +158,7 @@ $('chipsT').innerHTML=[['','Todos'],...TIPO].map(([k,l])=>`<button data-t="${k}"
 $('chipsO').innerHTML=[['','Todas'],...OCC].map(([k,l])=>`<button data-o="${k}">${l}</button>`).join('');
 $('metal').insertAdjacentHTML('beforeend',MET.map(([k,l])=>`<button data-m="${k}">${l}</button>`).join(''));
 function renderLooks(){const L=(D.looks||[]).filter(x=>safeImg(x.img)&&D.pieces.some(p=>p.id==x.id&&p.status!='off'));$('looks').hidden=!L.length;$('looks').innerHTML=`<div class="lk">${L.map(x=>{const p=D.pieces.find(q=>q.id==x.id);return `<button data-look="${esc(x.id)}"><img loading="lazy" src="${esc(safeImg(x.img))}" alt="${esc(p.name)} puesto"><span>${esc(p.name)}</span></button>`}).join('')}</div>`}
-$('looks').onclick=e=>{const b=e.target.closest('[data-look]');if(!b)return;let k=list.findIndex(x=>x.p.id==b.dataset.look);if(k<0){tipo='';occ='';met='';render();k=list.findIndex(x=>x.p.id==b.dataset.look)}if(k<0)return;show(k);setImg(1);dlg.showModal()};
+$('looks').onclick=e=>{const b=e.target.closest('[data-look]');if(!b)return;let k=list.findIndex(x=>x.p.id==b.dataset.look);if(k<0){tipo='';occ='';met='';render();k=list.findIndex(x=>x.p.id==b.dataset.look)}if(k<0)return;show(k);const lk=(D.looks||[]).find(x=>x.id==b.dataset.look);const j=imgsOf(list[k].p).indexOf(lk&&lk.img);setImg(j>0?j:1);dlg.showModal()};
 function render(){
   list=D.pieces.map((p,i)=>({p,i})).filter(({p})=>(editing||p.status!='off')&&(!tipo||p.tags.includes(tipo))&&(!occ||p.tags.includes(occ))&&(!met||p.metal==met||p.metal=='b'));
   document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==tipo));
