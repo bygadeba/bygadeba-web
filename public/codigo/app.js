@@ -391,4 +391,10 @@ if(STATIC){const k=decodeURIComponent((location.search||'').slice(1).split('&')[
     if(artifactNS)$('editBtn').hidden=false;
   }catch(e){}
 })();
+// Ordenador: al pasar el ratón por la foto se ve la foto puesta
+if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const go=(ph,i)=>{const t=ph&&ph.querySelector('.trk');if(t&&t.children.length>1)t.scrollTo({left:i*t.clientWidth,behavior:'instant'})};
+  $('grid').addEventListener('mouseover',e=>{const ph=e.target.closest('.ph');if(ph&&!ph.contains(e.relatedTarget)&&!e.target.closest('.arr'))go(ph,1)});
+  $('grid').addEventListener('mouseout',e=>{const ph=e.target.closest('.ph');if(ph&&!ph.contains(e.relatedTarget))go(ph,0)});
+}
 }
