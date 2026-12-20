@@ -132,7 +132,8 @@
       "status": "ok",
       "img": "imagenes/piezas/kobe.webp",
       "sub": "Perlas en cascada",
-      "price": 12
+      "price": 12,
+      "img2": "imagenes/piezas/kobe-puesto.webp"
     },
     {
       "id": "cadenas-perlas",
@@ -348,6 +349,37 @@
       "img2": "imagenes/piezas/siena-puesto.webp"
     },
     {
+      "id": "jaipur-terracota",
+      "name": "Jaipur",
+      "sub": "Tierra y coral",
+      "desc": "Botón martillado de acero inoxidable con dos piezas de resina en marrón chocolate y naranja coral, con un brillo suave como de seda. Colores cálidos que levantan una camiseta básica o un vestido de lino.",
+      "tags": [
+        "largos",
+        "diario",
+        "fiesta"
+      ],
+      "metal": "d",
+      "status": "ok",
+      "img": "imagenes/piezas/jaipur.webp",
+      "price": 8
+    },
+    {
+      "id": "bali-concha",
+      "name": "Bali",
+      "sub": "Aro y concha nacarada",
+      "desc": "Barra fina de acero inoxidable con un aro grande y un disco de concha nacarada que cuelga dentro. Ligeros y con mucho movimiento, cada concha tiene sus propias vetas.",
+      "tags": [
+        "largos",
+        "aros",
+        "verano",
+        "fiesta"
+      ],
+      "metal": "d",
+      "status": "ok",
+      "img": "imagenes/piezas/bali.webp",
+      "price": 8
+    },
+    {
       "id": "jardin-agua",
       "img": "imagenes/piezas/positano.webp",
       "name": "Positano",
@@ -435,7 +467,8 @@
       "metal": "b",
       "status": "ok",
       "sub": "Piedrecitas tostadas",
-      "price": 8
+      "price": 8,
+      "img2": "imagenes/piezas/el-cairo-puesto.webp"
     },
     {
       "id": "cornalina",
