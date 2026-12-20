@@ -1129,16 +1129,16 @@
   ],
   "looks": [
     {
+      "id": "cadenas-perlas",
+      "img": "imagenes/piezas/montecarlo-puesto-2.webp"
+    },
+    {
       "id": "petalos-nacar",
       "img": "imagenes/piezas/venecia-puesto-3.webp"
     },
     {
       "id": "bali-concha",
       "img": "imagenes/piezas/bali-puesto.webp"
-    },
-    {
-      "id": "cadenas-perlas",
-      "img": "imagenes/piezas/montecarlo-puesto-2.webp"
     },
     {
       "id": "cuarzo-ondulado",
