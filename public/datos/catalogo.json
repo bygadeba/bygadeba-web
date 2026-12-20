@@ -379,7 +379,8 @@
       "metal": "d",
       "status": "ok",
       "img": "imagenes/piezas/bali.webp",
-      "price": 8
+      "price": 8,
+      "img2": "imagenes/piezas/bali-puesto.webp"
     },
     {
       "id": "jardin-agua",
@@ -1124,6 +1125,28 @@
         "## Cookies",
         "Esta web no usa cookies de seguimiento ni publicidad. El carrito se guarda solo en tu navegador para que no lo pierdas, y no me llega ningún dato hasta que tú me envías el pedido."
       ]
+    }
+  ],
+  "looks": [
+    {
+      "id": "candelabro-rojo",
+      "img": "imagenes/piezas/sevilla-rojo-puesto.webp"
+    },
+    {
+      "id": "luna-perla",
+      "img": "imagenes/piezas/paris-puesto.webp"
+    },
+    {
+      "id": "bali-concha",
+      "img": "imagenes/piezas/bali-puesto.webp"
+    },
+    {
+      "id": "aros-jade",
+      "img": "imagenes/piezas/kioto-puesto.webp"
+    },
+    {
+      "id": "petalos-nacar",
+      "img": "imagenes/piezas/venecia-puesto-2.webp"
     }
   ]
 }
