@@ -309,3 +309,14 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:14px
 .cats button[aria-pressed=true] .cl{color:var(--ink);border-bottom-color:var(--ink)}
 .cats button[aria-pressed=false] .ci img{opacity:.92}
 @media(max-width:760px){.cats{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:10px;margin:4px 0 20px;padding:0;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}.cats button{flex:0 0 28%;scroll-snap-align:start}.cats .cl{font-size:11px;letter-spacing:.14em}}
+
+/* Línea de filtros compacta */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#catalogo{padding-top:0}
+.fbar{display:flex;align-items:center;gap:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0;margin:0 0 36px}
+.fsel{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.fsel select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237a6a5e' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right center;padding:10px 18px 10px 0;font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:var(--soft);cursor:pointer}
+.fsel select.on{color:var(--ink)}
+.fsel select:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.fbar .count{margin:0 0 0 auto;font-size:13px}
+@media(max-width:520px){.fbar{gap:16px}.fsel{gap:6px;font-size:10px;letter-spacing:.14em}.fsel select{font-size:14px;padding-right:14px}.fbar .count{font-size:12px}}

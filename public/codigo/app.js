@@ -29,12 +29,10 @@ document.getElementById('app').innerHTML=`
   <nav><span class="links" id="navlinks"><a href="#catalogo">Catálogo</a><a href="#como-funciona">Cómo funciona</a><a href="${IG}">Instagram</a><a href="#info" data-info="0">Información</a></span><button id="burger" class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button><button id="cartBtn" class="cartb" aria-label="Mi pedido">Mi pedido <span id="cartN">0</span></button><button id="editBtn" hidden>Editar</button></nav>
 </div></header>
 <section class="intro wrap"><h1 id="h1"></h1><h2 id="h2"></h2></section>
-<section class="looks" id="looks" aria-label="Piezas puestas"></section>
 <section id="catalogo"><div class="wrap">
-  <h2 class="sec">Catálogo</h2>
+  <h2 class="sr">Catálogo</h2>
   <div class="cats" id="chipsT" role="group" aria-label="Tipo de pieza"></div>
-  <div class="bar"><div class="frow"><span class="fl">Ocasión</span><div class="chips" id="chipsO"></div></div><div class="metal" id="metal"><span class="fl">Metal</span></div></div>
-  <p class="count" id="count"></p>
+  <div class="fbar"><label class="fsel"><span>Ocasión</span><select id="selO" aria-label="Ocasión"></select></label><label class="fsel"><span>Metal</span><select id="selM" aria-label="Metal"></select></label><p class="count" id="count"></p></div>
   <div class="grid" id="grid"></div>
 </div></section>
 <section id="como-funciona"><div class="wrap">
@@ -156,23 +154,22 @@ function renderTexts(){
   $('opts').innerHTML=D.opts.map(o=>`<div class="opt"><span class="n">${esc(o.label)}</span><h3>${esc(o.title)}</h3><p class="big">${esc(o.big)}</p><p>${esc(o.text)}</p><a href="${DM}">Escribir a @bygadeba</a></div>`).join('');
 }
 $('chipsT').innerHTML=[['','Ver todo'],...TIPO].map(([k,l])=>{const f=safeImg((D.tipoFotos||{})[k]);return `<button data-t="${k}"><span class="ci${f&&f.includes('pulsera-')?' prod':''}">${f?`<img loading="lazy" src="${esc(f)}" alt="">`:''}</span><span class="cl">${l}</span></button>`}).join('');
-$('chipsO').innerHTML=[['','Todas'],...OCC].map(([k,l])=>`<button data-o="${k}">${l}</button>`).join('');
-$('metal').insertAdjacentHTML('beforeend',MET.map(([k,l])=>`<button data-m="${k}">${l}</button>`).join(''));
-function renderLooks(){const L=(D.looks||[]).filter(x=>safeImg(x.img)&&D.pieces.some(p=>p.id==x.id&&p.status!='off'));$('looks').hidden=!L.length;$('looks').innerHTML=`<div class="lk">${L.map(x=>{const p=D.pieces.find(q=>q.id==x.id);return `<button data-look="${esc(x.id)}"><img loading="lazy" src="${esc(safeImg(x.img))}" alt="${esc(p.name)} puesto"><span>${esc(p.name)}</span></button>`}).join('')}</div>`}
-$('looks').onclick=e=>{const b=e.target.closest('[data-look]');if(!b)return;let k=list.findIndex(x=>x.p.id==b.dataset.look);if(k<0){tipo='';occ='';met='';render();k=list.findIndex(x=>x.p.id==b.dataset.look)}if(k<0)return;show(k);const lk=(D.looks||[]).find(x=>x.id==b.dataset.look);const j=imgsOf(list[k].p).indexOf(lk&&lk.img);setImg(j>0?j:1);dlg.showModal()};
+$('selO').innerHTML=[['','Todas'],...OCC].map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+$('selM').innerHTML=MET.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+function renderLooks(){if(!$('looks'))return;const L=(D.looks||[]).filter(x=>safeImg(x.img)&&D.pieces.some(p=>p.id==x.id&&p.status!='off'));$('looks').hidden=!L.length;$('looks').innerHTML=`<div class="lk">${L.map(x=>{const p=D.pieces.find(q=>q.id==x.id);return `<button data-look="${esc(x.id)}"><img loading="lazy" src="${esc(safeImg(x.img))}" alt="${esc(p.name)} puesto"><span>${esc(p.name)}</span></button>`}).join('')}</div>`}
+if($('looks'))$('looks').onclick=e=>{const b=e.target.closest('[data-look]');if(!b)return;let k=list.findIndex(x=>x.p.id==b.dataset.look);if(k<0){tipo='';occ='';met='';render();k=list.findIndex(x=>x.p.id==b.dataset.look)}if(k<0)return;show(k);const lk=(D.looks||[]).find(x=>x.id==b.dataset.look);const j=imgsOf(list[k].p).indexOf(lk&&lk.img);setImg(j>0?j:1);dlg.showModal()};
 function render(){
   list=D.pieces.map((p,i)=>({p,i})).filter(({p})=>(editing||p.status!='off')&&(!tipo||p.tags.includes(tipo))&&(!occ||p.tags.includes(occ))&&(!met||p.metal==met||p.metal=='b'));
   document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==tipo));
-  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o==occ));
-  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==met));
+  $('selO').value=occ;$('selM').value=met;$('selO').classList.toggle('on',!!occ);$('selM').classList.toggle('on',!!met);
   $('count').textContent=list.length+(list.length==1?' pieza':' piezas');
   renderLooks();$('grid').innerHTML=list.length?list.map(({p},k)=>`<div class="card ${p.status=='sold'?'sold':''} ${p.status=='off'?'off':''}"><div class="ph" data-k="${k}">${p.status!='ok'?`<span class="badge ${p.status}">${ST[p.status]}</span>`:''}<div class="trk">${imgsOf(p).map((u,j)=>`<img loading="lazy" class="${j?'worn':''}" src="${esc(safeImg(u))}" alt="${esc(p.name)}${j?' puesto':''}">`).join('')}</div>${imgsOf(p).length>1?`<div class="dots">${imgsOf(p).map((_,j)=>`<i class="${j?'':'on'}"></i>`).join('')}</div><button class="arr prev" aria-label="Foto anterior">‹</button><button class="arr next" aria-label="Foto siguiente">›</button>`:''}</div><button class="open" data-k="${k}"><h3>${esc(p.name)}</h3>${p.sub?`<small class="sub">${esc(p.sub.toLowerCase())}</small>`:''}${hasP(p)?`<span class="price">${eur(p.price)}</span>`:''}<small>${esc(desc(p))}</small></button>${canBuy(p)&&!editing?`<button class="qadd" data-a="${k}" aria-label="Añadir ${esc(p.name)} a mi pedido" title="Añadir a mi pedido"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11.5v5M9.5 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`:''}</div>`).join(''):'<p class="empty">No hay piezas en esta categoría ahora mismo.</p>';
 }
 function fromHash(){const h=location.hash.slice(1);if(h.startsWith('pedido--'))return;if(TIPO.some(c=>c[0]==h)){tipo=h;occ='';render()}else if(OCC.some(c=>c[0]==h)){occ=h;tipo='';render()}else if(!h||h=='todo'){render()}}
 function setHash(){const h=tipo&&!occ?tipo:occ&&!tipo?occ:'';history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
 $('chipsT').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tipo=b.dataset.t;setHash();render()};
-$('chipsO').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;occ=b.dataset.o;setHash();render()};
-$('metal').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;met=b.dataset.m;render()};
+$('selO').onchange=e=>{occ=e.target.value;setHash();render()};
+$('selM').onchange=e=>{met=e.target.value;render()};
 const dlg=$('dlg');
 let selMetal='d';
 function setImg(i){const p=list[cur].p;const ims=imgsOf(p);curImg=Math.min(i,ims.length-1);$('dimg').src=safeImg(ims[curImg]);$('dimg').alt=p.name+(curImg?' puesto':'');$('dimg').classList.toggle('worn',curImg>0);$('dthumbs').innerHTML=ims.length>1?ims.map((u,j)=>`<button data-im="${j}" aria-pressed="${j==curImg}" aria-label="${j?'Puesto':'Detalle'}"><img src="${esc(safeImg(u))}" alt=""${j?' class="worn"':''}><span>${j?(ims.length>2?'Puesto '+j:'Puesto'):'Detalle'}</span></button>`).join(''):''}
