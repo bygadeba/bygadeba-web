@@ -38,7 +38,7 @@ document.getElementById('app').innerHTML=`
 </div></section>
 <section id="encargos" hidden><div class="wrap">
   <h2 class="sec">Encargos con historia</h2>
-  <p class="lead">Piedras de un viaje, perlas de una pulsera que se rompió… Piezas únicas hechas a partir de lo que cada persona guardaba.</p>
+  <p class="lead">Piezas únicas hechas a partir de pedacitos de vuestras historias.</p>
   <div class="enc" id="encList"></div>
   <p class="encinv">¿Tienes algo guardado con historia? <a href="${DM}">Cuéntamela</a></p>
   <p class="pgback"><a href="#catalogo">← Volver al catálogo</a></p>
