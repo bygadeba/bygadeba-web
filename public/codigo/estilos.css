@@ -350,3 +350,6 @@ body[data-view="encargos"] #encargos,body[data-view="como-funciona"] #como-funci
 .pgback a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
 .pgback a:hover{color:var(--ink)}
 #navlinks a.cur{color:var(--ink)}
+
+#addCart.dis{background:transparent;color:var(--soft);border-color:var(--line)}
+.qadd.dis{opacity:.45}
