@@ -41,10 +41,12 @@ document.getElementById('app').innerHTML=`
   <p class="lead">Piedras de un viaje, perlas de una pulsera que se rompió… Piezas únicas hechas a partir de lo que cada persona guardaba.</p>
   <div class="enc" id="encList"></div>
   <p class="encinv">¿Tienes algo guardado con historia? <a href="${DM}">Cuéntamela</a></p>
+  <p class="pgback"><a href="#catalogo">← Volver al catálogo</a></p>
 </div></section>
 <section id="como-funciona"><div class="wrap">
   <h2 class="sec" id="howTitle"></h2><p class="lead" id="howLead"></p>
   <div class="opts" id="opts"></div>
+  <p class="pgback"><a href="#catalogo">← Volver al catálogo</a></p>
 </div></section>
 <section id="instagram"><div class="wrap">
   <h2 class="sec">Sígueme en Instagram</h2>
@@ -188,6 +190,13 @@ $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('close').o
 dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
 dlg.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
 window.addEventListener('hashchange',fromHash);
+const PAGES=['encargos','como-funciona'];
+function route(){const h=location.hash.slice(1),v=PAGES.includes(h)?h:'';const was=document.body.dataset.view||'';document.body.dataset.view=v;
+  document.querySelectorAll('#navlinks a[href^="#"]').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')=='#'+(v||'catalogo')));
+  if(v)window.scrollTo({top:0,behavior:'instant'});
+  else if(was){const t=h&&document.getElementById(h);requestAnimationFrame(()=>t?t.scrollIntoView({behavior:'instant'}):window.scrollTo({top:0,behavior:'instant'}))}}
+window.addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')==location.hash&&PAGES.includes(location.hash.slice(1)))window.scrollTo({top:0,behavior:'smooth'})});
 $('grid').addEventListener('scroll',e=>{const t=e.target;if(!t.classList||!t.classList.contains('trk'))return;const i=Math.round(t.scrollLeft/t.clientWidth);t.parentNode.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j==i))},true);
 const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').getBoundingClientRect().bottom+'px');addEventListener('scroll',setHH,{passive:true});addEventListener('resize',setHH);
 $('burger').onclick=()=>{setHH();const o=document.body.classList.toggle('menu');$('burger').setAttribute('aria-expanded',o)};

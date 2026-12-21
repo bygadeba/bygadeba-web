@@ -340,3 +340,13 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:14px
 .encinv{text-align:center;margin:52px 0 0;color:var(--soft);font-size:15px}
 .encinv a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){#encargos{padding:56px 0 60px}.enc{gap:44px}.enc article{grid-template-columns:1fr;gap:22px}.enc article:nth-child(even) img{order:0}#encargos .lead{margin-bottom:32px}}
+
+/* páginas separadas */
+body:not([data-view="encargos"]) #encargos,body:not([data-view="como-funciona"]) #como-funciona{display:none}
+body[data-view="encargos"] :is(.intro,.looks,#catalogo,#instagram),body[data-view="como-funciona"] :is(.intro,.looks,#catalogo,#instagram){display:none}
+#encargos,#como-funciona{min-height:calc(100vh - 220px)}
+body[data-view="encargos"] #encargos,body[data-view="como-funciona"] #como-funciona{padding-top:64px}
+.pgback{text-align:center;margin:44px 0 0;font-size:14px;letter-spacing:.06em}
+.pgback a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+.pgback a:hover{color:var(--ink)}
+#navlinks a.cur{color:var(--ink)}
