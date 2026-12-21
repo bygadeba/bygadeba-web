@@ -18,7 +18,7 @@ const STATIC=typeof window.claude=='undefined';
 const $=id=>document.getElementById(id);
 const imgsOf=p=>[p.img,...(Array.isArray(p.img2)?p.img2:[p.img2])].filter(x=>safeImg(x));
 const img2First=p=>Array.isArray(p.img2)?p.img2[0]:p.img2;
-let tipo='',occ='',met='',list=[],cur=0,editing=false,dirty=0,editIdx=-1,pendingImg=null,pendingImg2,curImg=0;
+let tipo='',occ='',met='',list=[],cur=0,editing=false,dirty=0,editIdx=-1,pendingImg=null,pendingImg2=[],curImg=0;
 let artifactNS=null,assetsNS=null;
 
 /* ---------- estructura ---------- */
@@ -110,10 +110,10 @@ document.getElementById('app').innerHTML=`
     <div class="pic"><div id="ppic"></div>
       <span class="btn filebtn">Cambiar foto<input type="file" id="pfile" accept="image/*"></span>
       <p class="note">Mejor con fondo blanco o sin fondo.</p>
-      <div id="ppic2" class="worn"></div>
-      <span class="btn filebtn">Foto puesta<input type="file" id="pfile2" accept="image/*"></span>
-      <button type="button" class="btn" id="pdel2">Quitar foto puesta</button>
-      <p class="note">Opcional: la pieza puesta. Sale al pasar el ratón y en el detalle.</p></div>
+      <p class="wlab">Fotos puestas</p>
+      <div id="ppic2" class="wlist"></div>
+      <span class="btn filebtn">Añadir fotos puestas<input type="file" id="pfile2" accept="image/*" multiple></span>
+      <p class="note">Opcional: puedes añadir varias. La primera sale al pasar el ratón; todas salen en el detalle. Usa ← → para cambiar el orden.</p></div>
     <div style="display:grid;gap:14px">
       <label>Nombre (ciudad)<input type="text" id="pname" required></label>
       <label>Subtítulo (en minúscula bajo el nombre)<input type="text" id="psub" placeholder="p. ej. gota roja"></label>
@@ -276,14 +276,14 @@ $('undoBtn').onclick=()=>{D=structuredClone(DATA);dirty=0;updBar();render();rend
 $('ptipo').insertAdjacentHTML('beforeend',TIPO.map(([k,l])=>`<label><input type="checkbox" value="${k}"> ${l}</label>`).join(''));
 $('pocc').insertAdjacentHTML('beforeend',OCC.map(([k,l])=>`<label><input type="checkbox" value="${k}"> ${l}</label>`).join(''));
 function picPreview(src){$('ppic').innerHTML=src?`<img src="${esc(src)}" alt="">`:'Sin foto todavía'}
-function picPreview2(src){$('ppic2').innerHTML=src?`<img src="${esc(src)}" alt="">`:'Sin foto puesta';$('pdel2').hidden=!src}
+function picPreview2(){const W=pendingImg2;$('ppic2').innerHTML=W.length?W.map((src,j)=>`<figure><img src="${esc(src)}" alt=""><span class="wn">${j+1}</span><div class="wb">${j?`<button type="button" data-wm="${j}" aria-label="Mover antes">←</button>`:''}${j<W.length-1?`<button type="button" data-wm="${j+1}" aria-label="Mover después">→</button>`:''}<button type="button" data-wd="${j}" aria-label="Quitar foto">×</button></div></figure>`).join(''):'<p class="wempty">Sin fotos puestas</p>'}
 function openPiece(i){
-  editIdx=i;pendingImg=null;pendingImg2=undefined;const p=i>=0?D.pieces[i]:{name:'',desc:'',tags:[],metal:'d',status:'ok',img:''};
+  editIdx=i;pendingImg=null;const p=i>=0?D.pieces[i]:{name:'',desc:'',tags:[],metal:'d',status:'ok',img:''};
   $('ptitle').textContent=i>=0?'Editar pieza':'Nueva pieza';
   $('pname').value=p.name;$('psub').value=p.sub||'';$('pdesc').value=p.desc;$('pstatus').value=p.status;$('pprice').value=hasP(p)?p.price:'';
   document.querySelectorAll('#ptipo input,#pocc input').forEach(c=>c.checked=p.tags.includes(c.value));
   $('pmetal').querySelectorAll('input').forEach(r=>r.checked=r.value==p.metal);
-  picPreview(safeImg(p.img));$('pfile').value='';picPreview2(safeImg(img2First(p)));$('pfile2').value='';
+  picPreview(safeImg(p.img));$('pfile').value='';pendingImg2=imgsOf(p).slice(1);picPreview2();$('pfile2').value='';
   $('pdel').hidden=$('pup').hidden=$('pdown').hidden=i<0;
   $('pdlg').showModal();
 }
@@ -314,13 +314,15 @@ async function prepWorn(file){
   return await new Promise(r=>c.toBlob(r,'image/webp',.85));
 }
 $('pfile2').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  $('ppic2').textContent='Preparando foto…';$('pok').disabled=true;
-  try{const blob=await prepWorn(f);pendingImg2=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(blob)});picPreview2(pendingImg2)}
-  catch(err){picPreview2(editIdx>=0?safeImg(img2First(D.pieces[editIdx])):'');toast('No se ha podido preparar la foto: '+(err?.message||'inténtalo otra vez'))}
-  finally{$('pok').disabled=false}
+  const fs=[...e.target.files];if(!fs.length)return;
+  $('pok').disabled=true;toast('Preparando '+(fs.length>1?fs.length+' fotos':'la foto')+'…');
+  for(const f of fs){try{const blob=await prepWorn(f);pendingImg2.push(await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(blob)}));picPreview2()}
+  catch(err){toast('No se ha podido preparar una foto: '+(err?.message||'inténtalo otra vez'))}}
+  $('pfile2').value='';$('pok').disabled=false;
 };
-$('pdel2').onclick=()=>{pendingImg2='';picPreview2('')};
+$('ppic2').onclick=e=>{const d=e.target.closest('[data-wd]'),m=e.target.closest('[data-wm]');
+  if(d){pendingImg2.splice(+d.dataset.wd,1);picPreview2()}
+  else if(m){const j=+m.dataset.wm;[pendingImg2[j-1],pendingImg2[j]]=[pendingImg2[j],pendingImg2[j-1]];picPreview2()}};
 $('pform').onsubmit=e=>{
   e.preventDefault();
   const name=$('pname').value.trim();if(!name){$('pname').focus();return}
@@ -329,7 +331,7 @@ $('pform').onsubmit=e=>{
   if(editIdx<0&&!pendingImg){toast('Añade una foto para la pieza nueva.');return}
   const base=editIdx>=0?D.pieces[editIdx]:{id:'p'+Date.now().toString(36)};
   const p={...base,name,sub:$('psub').value.trim(),desc:$('pdesc').value.trim(),tags,metal,status:$('pstatus').value,img:pendingImg||base.img};{const v=parseFloat(($('pprice').value||'').replace(',','.'));if(v>0)p.price=v;else delete p.price}
-  if(pendingImg2!==undefined){if(pendingImg2)p.img2=Array.isArray(p.img2)?[pendingImg2,...p.img2.slice(1)]:pendingImg2;else delete p.img2}
+  if(pendingImg2.length>1)p.img2=[...pendingImg2];else if(pendingImg2.length)p.img2=pendingImg2[0];else delete p.img2;
   if(editIdx>=0)D.pieces[editIdx]=p;else D.pieces.unshift(p);
   $('pdlg').close();mark();
 };

@@ -217,7 +217,10 @@
       "status": "ok",
       "sub": "Pétalos de nácar",
       "price": 8,
-      "img2": "imagenes/piezas/milan-puesto.webp"
+      "img2": [
+        "imagenes/piezas/milan-puesto.webp",
+        "imagenes/piezas/venecia-puesto-2.webp"
+      ]
     },
     {
       "id": "bali-concha",
