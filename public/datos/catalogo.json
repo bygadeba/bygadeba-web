@@ -19,53 +19,21 @@
   ],
   "pieces": [
     {
-      "id": "gota-cornalina",
-      "driveId": "1NPIQ5-GginpzuhFkY4kCjNUNqeqKPhUi",
-      "name": "Marrakech",
-      "desc": "Botón martillado de acero inoxidable, bola de vidrio rojo, anilla martillada y una gota larga de resina roja. Un rojo intenso que se convierte en protagonista.",
-      "tags": [
-        "largos",
-        "fiesta",
-        "invitada"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "img": "imagenes/piezas/marrakech.webp",
-      "sub": "Gota roja",
-      "price": 8
-    },
-    {
-      "id": "orbita-amatista",
-      "driveId": "1pxwWNOt4dg2wjqUCvEomzH98sIGKy2Oi",
-      "name": "Praga",
-      "desc": "Barra fina de acero inoxidable con dos aros superpuestos y una bola de vidrio morado en el centro. Geométricos y ligeros.",
-      "tags": [
-        "largos",
-        "fiesta"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "img": "imagenes/piezas/praga.webp",
-      "sub": "Órbita morada",
-      "price": 12
-    },
-    {
-      "id": "lyon-perla",
-      "name": "Lyon",
-      "sub": "Doble aro y perla",
-      "desc": "Gancho de acero inoxidable con dos aros finos superpuestos y una perla de 9 mm flotando en el centro. Ligeros, se mueven con cada gesto y van igual de bien con una camiseta blanca que con un look de invitada.",
+      "id": "candelabro-rojo",
+      "img": "imagenes/piezas/sevilla-rojo.webp",
+      "name": "Sevilla rojo",
+      "desc": "Botón martillado de acero inoxidable y aro bordado con cristalitos rojos, del que cuelgan gotas de vidrio rojo.",
       "tags": [
         "largos",
         "aros",
-        "diario",
         "fiesta",
         "invitada"
       ],
-      "metal": "p",
+      "metal": "b",
       "status": "ok",
-      "img": "imagenes/piezas/lyon.webp",
-      "price": 8,
-      "img2": "imagenes/piezas/lyon-puesto.webp"
+      "sub": "Candelabro rojo",
+      "price": 12,
+      "img2": "imagenes/piezas/sevilla-rojo-puesto.webp"
     },
     {
       "id": "luna-perla",
@@ -85,47 +53,63 @@
       "img2": "imagenes/piezas/paris-puesto.webp"
     },
     {
-      "id": "racimo-perlas",
-      "driveId": "1BifoCsO5G_6A_AW8sMLR-maKvUk5FwyZ",
-      "name": "Brujas",
-      "desc": "Botón y eslabón alargado de acero inoxidable con un pequeño racimo de perlas al final. Discretos y elegantes.",
+      "id": "aros-jade",
+      "img": "imagenes/piezas/kioto.webp",
+      "name": "Kioto",
+      "desc": "Aro de acero inoxidable con un disco verde jade y una cadenita.",
       "tags": [
-        "cortos",
+        "aros",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Aros jade",
+      "price": 8,
+      "img2": "imagenes/piezas/kioto-puesto.webp"
+    },
+    {
+      "id": "espiga",
+      "img": "imagenes/piezas/atenas.webp",
+      "name": "Atenas",
+      "desc": "Cadena de acero inoxidable que atraviesa la oreja, con hojas en forma de espiga. Delicados y muy originales.",
+      "tags": [
+        "largos",
         "diario",
-        "fiesta",
         "invitada"
       ],
       "metal": "b",
       "status": "ok",
-      "img": "imagenes/piezas/brujas.webp",
-      "sub": "Racimo de perlas",
+      "sub": "Espiga",
       "price": 8,
-      "img2": "imagenes/piezas/brujas-puesto.webp"
+      "img2": [
+        "imagenes/piezas/atenas-puesto.webp",
+        "imagenes/piezas/atenas-puesto-2.webp"
+      ]
     },
     {
-      "id": "aros-perla-azul",
-      "driveId": "1Yu1DN-nLe8ZshAukfyl8_YcP82AMZHrR",
-      "name": "Biarritz",
-      "desc": "Aros gruesos de acero inoxidable con charms de perla y bolitas de vidrio en azul y gris. Puedes jugar con los charms.",
+      "id": "jaipur-terracota",
+      "name": "Jaipur",
+      "sub": "Tierra y coral",
+      "desc": "Botón martillado de acero inoxidable con dos piezas de resina en marrón chocolate y naranja coral, con un brillo suave como de seda. Colores cálidos que levantan una camiseta básica o un vestido de lino.",
       "tags": [
-        "aros",
+        "largos",
         "diario",
-        "verano"
+        "fiesta"
       ],
       "metal": "b",
       "status": "ok",
-      "img": "imagenes/piezas/biarritz.webp",
-      "sub": "Aros perla y azul",
+      "img": "imagenes/piezas/jaipur.webp",
       "price": 8,
-      "img2": "imagenes/piezas/biarritz-puesto.webp"
+      "img2": "imagenes/piezas/jaipur-puesto.webp"
     },
     {
       "id": "perlas-cascada",
       "driveId": "1Mq1tmDGArmFcuAJvVP8tRHmOsi4CkaQ4",
       "name": "Kobe",
-      "desc": "Tres racimos de perlas de 6mm unidos por cadena fina de acero inoxidable. Largos y con mucho movimiento, perfectos para una boda o un evento.",
+      "desc": "Tres racimos de perlas de 6mm unidos por cadena fina de acero inoxidable. Largos y con mucho movimiento.",
       "tags": [
         "largos",
+        "fiesta",
         "invitada"
       ],
       "metal": "b",
@@ -136,15 +120,78 @@
       "img2": "imagenes/piezas/kobe-puesto.webp"
     },
     {
+      "id": "jardin-agua",
+      "img": "imagenes/piezas/positano.webp",
+      "name": "Positano",
+      "desc": "Botón martillado de acero inoxidable con bolitas de vidrio verde agua y coral y una pieza de resina clara.",
+      "tags": [
+        "largos",
+        "verano",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Jardín de agua",
+      "price": 8,
+      "img2": "imagenes/piezas/positano-puesto.webp"
+    },
+    {
+      "id": "luna-nacar",
+      "img": "imagenes/piezas/lisboa.webp",
+      "name": "Lisboa",
+      "desc": "Disco grande de nácar con un racimo de bolitas de vidrio azul noche, colgando de un gancho de acero inoxidable.",
+      "tags": [
+        "cortos",
+        "verano",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Luna de nácar",
+      "price": 8,
+      "img2": "imagenes/piezas/lisboa-puesto.webp"
+    },
+    {
+      "id": "lentejuelas",
+      "img": "imagenes/piezas/monaco.webp",
+      "name": "Mónaco",
+      "desc": "Barra larga de acero inoxidable con un racimo de lentejuelas doradas que se mueven y suenan.",
+      "tags": [
+        "largos",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "driveId": "1bx6Oj02Y8DlwQFiULPOXFBMaEo8uge1C",
+      "sub": "Lentejuelas doradas",
+      "price": 12,
+      "img2": "imagenes/piezas/monaco-puesto.webp"
+    },
+    {
+      "id": "estrellas-oro",
+      "img": "imagenes/piezas/estocolmo.webp",
+      "name": "Estocolmo",
+      "desc": "Aro de acero inoxidable con una estrella central y una lluvia de estrellitas.",
+      "tags": [
+        "largos",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Estrellas oro",
+      "price": 12,
+      "img2": "imagenes/piezas/estocolmo-puesto.webp"
+    },
+    {
       "id": "cadenas-perlas",
       "driveId": "1FrS6W3WOXlPHeSj1UNtM3-j1ciKNGtDy",
       "name": "Montecarlo",
       "desc": "Aro pequeño de acero inoxidable con eslabones, cadenas finas y perlas a distintas alturas. Largos y llenos de detalle.",
       "tags": [
-        "aros",
         "largos",
-        "invitada",
-        "fiesta"
+        "aros",
+        "fiesta",
+        "invitada"
       ],
       "metal": "b",
       "status": "ok",
@@ -155,6 +202,154 @@
         "imagenes/piezas/montecarlo-puesto.webp",
         "imagenes/piezas/montecarlo-puesto-2.webp"
       ]
+    },
+    {
+      "id": "petalos-nacar",
+      "img": "imagenes/piezas/venecia.webp",
+      "name": "Milán",
+      "desc": "Gancho de acero inoxidable con una cascada de pétalos nacarados que reflejan la luz.",
+      "tags": [
+        "largos",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Pétalos de nácar",
+      "price": 8,
+      "img2": "imagenes/piezas/milan-puesto.webp"
+    },
+    {
+      "id": "bali-concha",
+      "name": "Bali",
+      "sub": "Aro y concha nacarada",
+      "desc": "Barra fina de acero inoxidable con un aro grande y un disco de concha nacarada que cuelga dentro. Ligeros y con mucho movimiento, cada concha tiene sus propias vetas.",
+      "tags": [
+        "largos",
+        "aros",
+        "fiesta",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/bali.webp",
+      "price": 12,
+      "img2": "imagenes/piezas/bali-puesto.webp"
+    },
+    {
+      "id": "cuarzo-ondulado",
+      "img": "imagenes/piezas/salamanca.webp",
+      "name": "Salamanca",
+      "desc": "Alambre ondulado de acero inoxidable con piedrecitas claras.",
+      "tags": [
+        "largos",
+        "diario",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Ondulado claro",
+      "price": 8,
+      "img2": "imagenes/piezas/salamanca-puesto.webp"
+    },
+    {
+      "id": "cascada-plata",
+      "img": "imagenes/piezas/santorini.webp",
+      "name": "Santorini",
+      "desc": "Aro pequeño de acero inoxidable del que caen varias cadenas finas hasta el hombro. Brillan con cada movimiento.",
+      "tags": [
+        "largos",
+        "aros",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Cascada plateada",
+      "price": 12,
+      "img2": "imagenes/piezas/santorini-puesto-2.webp"
+    },
+    {
+      "id": "lyon-perla",
+      "name": "Lyon",
+      "sub": "Doble aro y perla",
+      "desc": "Gancho de acero inoxidable con dos aros finos superpuestos y una perla de 9 mm en el centro.",
+      "tags": [
+        "largos",
+        "aros",
+        "diario",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "p",
+      "status": "ok",
+      "img": "imagenes/piezas/lyon.webp",
+      "price": 8,
+      "img2": "imagenes/piezas/lyon-puesto.webp"
+    },
+    {
+      "id": "gota-cornalina",
+      "driveId": "1NPIQ5-GginpzuhFkY4kCjNUNqeqKPhUi",
+      "name": "Marrakech",
+      "desc": "Botón martillado de acero inoxidable, bola de vidrio rojo, anilla martillada y una gota larga de resina roja.",
+      "tags": [
+        "largos",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/marrakech.webp",
+      "sub": "Gota roja",
+      "price": 8
+    },
+    {
+      "id": "orbita-amatista",
+      "driveId": "1pxwWNOt4dg2wjqUCvEomzH98sIGKy2Oi",
+      "name": "Praga",
+      "desc": "Barra fina de acero inoxidable con dos aros superpuestos y una bola de vidrio morado en el centro.",
+      "tags": [
+        "largos",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/praga.webp",
+      "sub": "Órbita morada",
+      "price": 12
+    },
+    {
+      "id": "aros-perla-azul",
+      "driveId": "1Yu1DN-nLe8ZshAukfyl8_YcP82AMZHrR",
+      "name": "Biarritz",
+      "desc": "Aros gruesos de acero inoxidable con charms de perla y bolitas de vidrio en azul y gris. Colores a elegir.",
+      "tags": [
+        "aros",
+        "diario",
+        "verano"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/biarritz.webp",
+      "sub": "aros perla y azul",
+      "price": 8,
+      "img2": "imagenes/piezas/biarritz-puesto.webp"
+    },
+    {
+      "id": "racimo-perlas",
+      "driveId": "1BifoCsO5G_6A_AW8sMLR-maKvUk5FwyZ",
+      "name": "Brujas",
+      "desc": "Botón y eslabón alargado de acero inoxidable con un pequeño racimo de perlas al final.",
+      "tags": [
+        "cortos",
+        "diario",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "img": "imagenes/piezas/brujas.webp",
+      "sub": "Racimo de perlas",
+      "price": 8
     },
     {
       "id": "aros-tres-perlas",
@@ -207,23 +402,6 @@
       "price": 12
     },
     {
-      "id": "candelabro-rojo",
-      "img": "imagenes/piezas/sevilla-rojo.webp",
-      "name": "Sevilla rojo",
-      "desc": "Botón martillado de acero inoxidable y aro bordado con cristalitos rojos, del que cuelgan gotas de vidrio rojo.",
-      "tags": [
-        "largos",
-        "aros",
-        "fiesta",
-        "invitada"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Candelabro rojo",
-      "price": 12,
-      "img2": "imagenes/piezas/sevilla-rojo-puesto.webp"
-    },
-    {
       "id": "ambar",
       "img": "imagenes/piezas/florencia.webp",
       "name": "Florencia",
@@ -237,6 +415,22 @@
       "status": "ok",
       "sub": "Ámbar",
       "price": 8
+    },
+    {
+      "id": "gota-miel",
+      "img": "imagenes/piezas/siena.webp",
+      "name": "Siena",
+      "desc": "Botón martillado de acero inoxidable, anilla, pieza de resina amarilla y gota larga de resina en tonos miel.",
+      "tags": [
+        "largos",
+        "verano",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Gota de miel",
+      "price": 8,
+      "img2": "imagenes/piezas/siena-puesto.webp"
     },
     {
       "id": "rosa-playa",
@@ -269,6 +463,21 @@
       "price": 8
     },
     {
+      "id": "ojo-tigre",
+      "img": "imagenes/piezas/el-cairo.webp",
+      "name": "El Cairo",
+      "desc": "Varilla fina de acero inoxidable rematada con piedrecitas en tonos tostados.",
+      "tags": [
+        "largos",
+        "diario"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Piedrecitas tostadas",
+      "price": 8,
+      "img2": "imagenes/piezas/el-cairo-puesto.webp"
+    },
+    {
       "id": "arco-rosa-naranja",
       "img": "imagenes/piezas/valencia-rosa.webp",
       "name": "Valencia rosa",
@@ -299,23 +508,20 @@
       "price": 12
     },
     {
-      "id": "martillado-rubi",
-      "img": "imagenes/piezas/granada.webp",
-      "name": "Granada",
-      "desc": "Tres anillas martilladas de acero inoxidable, cada una con una bolita de vidrio rojo en el centro.",
+      "id": "howlita",
+      "img": "imagenes/piezas/cadiz.webp",
+      "name": "Cádiz",
+      "desc": "Cadena de acero inoxidable que cae en lazo, con piedrecitas blancas.",
       "tags": [
         "largos",
-        "fiesta",
-        "invitada"
+        "diario",
+        "verano"
       ],
       "metal": "b",
-      "status": "nostock",
-      "sub": "Martillado rubí",
+      "status": "ok",
+      "sub": "Lazo de piedrecitas",
       "price": 8,
-      "img2": [
-        "imagenes/piezas/granada-puesto.webp",
-        "imagenes/piezas/granada-puesto-2.webp"
-      ]
+      "img2": "imagenes/piezas/cadiz-puesto.webp"
     },
     {
       "id": "martillado-plata",
@@ -334,107 +540,6 @@
       "price": 8
     },
     {
-      "id": "gota-miel",
-      "img": "imagenes/piezas/siena.webp",
-      "name": "Siena",
-      "desc": "Botón martillado de acero inoxidable, anilla, pieza de resina amarilla y gota larga de resina en tonos miel.",
-      "tags": [
-        "largos",
-        "verano",
-        "fiesta"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Gota de miel",
-      "price": 8,
-      "img2": "imagenes/piezas/siena-puesto.webp"
-    },
-    {
-      "id": "jaipur-terracota",
-      "name": "Jaipur",
-      "sub": "Tierra y coral",
-      "desc": "Botón martillado de acero inoxidable con dos piezas de resina en marrón chocolate y naranja coral, con un brillo suave como de seda. Colores cálidos que levantan una camiseta básica o un vestido de lino.",
-      "tags": [
-        "largos",
-        "diario",
-        "fiesta"
-      ],
-      "metal": "d",
-      "status": "ok",
-      "img": "imagenes/piezas/jaipur.webp",
-      "price": 8,
-      "img2": "imagenes/piezas/jaipur-puesto.webp"
-    },
-    {
-      "id": "bali-concha",
-      "name": "Bali",
-      "sub": "Aro y concha nacarada",
-      "desc": "Barra fina de acero inoxidable con un aro grande y un disco de concha nacarada que cuelga dentro. Ligeros y con mucho movimiento, cada concha tiene sus propias vetas.",
-      "tags": [
-        "largos",
-        "aros",
-        "verano",
-        "fiesta"
-      ],
-      "metal": "d",
-      "status": "ok",
-      "img": "imagenes/piezas/bali.webp",
-      "price": 8,
-      "img2": "imagenes/piezas/bali-puesto.webp"
-    },
-    {
-      "id": "jardin-agua",
-      "img": "imagenes/piezas/positano.webp",
-      "name": "Positano",
-      "desc": "Botón martillado de acero inoxidable con bolitas de vidrio verde agua y coral y una pieza de resina clara.",
-      "tags": [
-        "largos",
-        "verano",
-        "invitada"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Jardín de agua",
-      "price": 8,
-      "img2": "imagenes/piezas/positano-puesto.webp"
-    },
-    {
-      "id": "luna-nacar",
-      "img": "imagenes/piezas/lisboa.webp",
-      "name": "Lisboa",
-      "desc": "Disco grande de nácar con un racimo de bolitas de vidrio azul noche, colgando de un gancho de acero inoxidable.",
-      "tags": [
-        "cortos",
-        "verano",
-        "fiesta"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Luna de nácar",
-      "price": 8,
-      "img2": "imagenes/piezas/lisboa-puesto.webp"
-    },
-    {
-      "id": "petalos-nacar",
-      "img": "imagenes/piezas/venecia.webp",
-      "name": "Milán",
-      "desc": "Gancho de acero inoxidable con una cascada de pétalos nacarados que reflejan la luz.",
-      "tags": [
-        "largos",
-        "fiesta",
-        "invitada"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Pétalos de nácar",
-      "price": 8,
-      "img2": [
-        "imagenes/piezas/venecia-puesto.webp",
-        "imagenes/piezas/venecia-puesto-2.webp",
-        "imagenes/piezas/venecia-puesto-3.webp"
-      ]
-    },
-    {
       "id": "granate-ondulado",
       "img": "imagenes/piezas/toledo.webp",
       "name": "Toledo",
@@ -449,35 +554,19 @@
       "price": 8
     },
     {
-      "id": "cuarzo-ondulado",
-      "img": "imagenes/piezas/salamanca.webp",
-      "name": "Salamanca",
-      "desc": "Alambre ondulado de acero inoxidable con piedrecitas claras.",
+      "id": "nacar-eslabon",
+      "img": "imagenes/piezas/viena.webp",
+      "name": "Viena",
+      "desc": "Eslabón alargado de acero inoxidable del que cuelga una bola de nácar. Ligeros y sencillos, para llevar a diario.",
       "tags": [
-        "largos",
-        "diario",
-        "verano"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Ondulado claro",
-      "price": 8,
-      "img2": "imagenes/piezas/salamanca-puesto.webp"
-    },
-    {
-      "id": "ojo-tigre",
-      "img": "imagenes/piezas/el-cairo.webp",
-      "name": "El Cairo",
-      "desc": "Varilla fina de acero inoxidable rematada con piedrecitas en tonos tostados.",
-      "tags": [
-        "largos",
+        "cortos",
         "diario"
       ],
       "metal": "b",
       "status": "ok",
-      "sub": "Piedrecitas tostadas",
+      "sub": "Eslabón y nácar",
       "price": 8,
-      "img2": "imagenes/piezas/el-cairo-puesto.webp"
+      "img2": "imagenes/piezas/viena-puesto.webp"
     },
     {
       "id": "cornalina",
@@ -494,22 +583,6 @@
       "price": 8
     },
     {
-      "id": "howlita",
-      "img": "imagenes/piezas/cadiz.webp",
-      "name": "Cádiz",
-      "desc": "Cadena de acero inoxidable que cae en lazo, con piedrecitas blancas.",
-      "tags": [
-        "largos",
-        "diario",
-        "verano"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Lazo de piedrecitas",
-      "price": 8,
-      "img2": "imagenes/piezas/cadiz-puesto.webp"
-    },
-    {
       "id": "azul-perla",
       "img": "imagenes/piezas/mykonos.webp",
       "name": "Mykonos",
@@ -523,6 +596,21 @@
       "status": "ok",
       "sub": "Azul y perla",
       "price": 12
+    },
+    {
+      "id": "estrellas-plata",
+      "img": "imagenes/piezas/estocolmo-plata.webp",
+      "name": "Estocolmo plata",
+      "desc": "Aro de acero inoxidable con una estrella central y una lluvia de estrellitas, en plateado.",
+      "tags": [
+        "largos",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Estrellas plata",
+      "price": 12,
+      "img2": "imagenes/piezas/estocolmo-puesto.webp"
     },
     {
       "id": "perla-varilla",
@@ -555,6 +643,25 @@
       "price": 8
     },
     {
+      "id": "martillado-rubi",
+      "img": "imagenes/piezas/granada.webp",
+      "name": "Granada",
+      "desc": "Tres anillas martilladas de acero inoxidable, cada una con una bolita de vidrio rojo en el centro.",
+      "tags": [
+        "largos",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "nostock",
+      "sub": "Martillado rubí",
+      "price": 8,
+      "img2": [
+        "imagenes/piezas/granada-puesto.webp",
+        "imagenes/piezas/granada-puesto-2.webp"
+      ]
+    },
+    {
       "id": "perlas-circulo",
       "img": "imagenes/piezas/lucerna.webp",
       "name": "Lucerna",
@@ -583,21 +690,6 @@
       "status": "ok",
       "sub": "Aros perla barroca",
       "price": 8
-    },
-    {
-      "id": "nacar-eslabon",
-      "img": "imagenes/piezas/viena.webp",
-      "name": "Viena",
-      "desc": "Eslabón alargado de acero inoxidable del que cuelga una bola de nácar. Ligeros y sencillos, para llevar a diario.",
-      "tags": [
-        "cortos",
-        "diario"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Eslabón y nácar",
-      "price": 8,
-      "img2": "imagenes/piezas/viena-puesto.webp"
     },
     {
       "id": "gota-nacar",
@@ -659,37 +751,6 @@
       "price": 8
     },
     {
-      "id": "rosario-color",
-      "img": "imagenes/piezas/estambul.webp",
-      "name": "Estambul",
-      "desc": "Cadena de acero inoxidable con bolitas de vidrio en tonos lila y arena.",
-      "tags": [
-        "largos",
-        "diario"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Rosario de color",
-      "price": 8,
-      "img2": "imagenes/piezas/estambul-puesto.webp"
-    },
-    {
-      "id": "lentejuelas",
-      "img": "imagenes/piezas/monaco.webp",
-      "name": "Mónaco",
-      "desc": "Barra larga de acero inoxidable con un racimo de lentejuelas doradas que se mueven y suenan.",
-      "tags": [
-        "largos",
-        "fiesta"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "driveId": "1bx6Oj02Y8DlwQFiULPOXFBMaEo8uge1C",
-      "sub": "Lentejuelas doradas",
-      "price": 12,
-      "img2": "imagenes/piezas/monaco-puesto.webp"
-    },
-    {
       "id": "estrella-mar-dorada",
       "img": "imagenes/piezas/tulum.webp",
       "name": "Tulum",
@@ -702,36 +763,6 @@
       "status": "ok",
       "sub": "Estrella de mar dorada",
       "price": 8
-    },
-    {
-      "id": "estrellas-oro",
-      "img": "imagenes/piezas/estocolmo.webp",
-      "name": "Estocolmo",
-      "desc": "Aro de acero inoxidable con una estrella central y una lluvia de estrellitas.",
-      "tags": [
-        "largos",
-        "fiesta"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Estrellas oro",
-      "price": 12,
-      "img2": "imagenes/piezas/estocolmo-puesto.webp"
-    },
-    {
-      "id": "estrellas-plata",
-      "img": "imagenes/piezas/estocolmo-plata.webp",
-      "name": "Estocolmo plata",
-      "desc": "Aro de acero inoxidable con una estrella central y una lluvia de estrellitas, en plateado.",
-      "tags": [
-        "largos",
-        "fiesta"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Estrellas plata",
-      "price": 12,
-      "img2": "imagenes/piezas/estocolmo-puesto.webp"
     },
     {
       "id": "aros-estrellas-mix",
@@ -747,56 +778,6 @@
       "status": "ok",
       "sub": "Constelación",
       "price": 12
-    },
-    {
-      "id": "cascada-plata",
-      "img": "imagenes/piezas/santorini.webp",
-      "name": "Santorini",
-      "desc": "Aro pequeño de acero inoxidable del que caen varias cadenas finas hasta el hombro. Brillan con cada movimiento.",
-      "tags": [
-        "largos",
-        "aros",
-        "fiesta"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Cascada plateada",
-      "price": 12,
-      "img2": "imagenes/piezas/santorini-puesto.webp"
-    },
-    {
-      "id": "espiga",
-      "img": "imagenes/piezas/atenas.webp",
-      "name": "Atenas",
-      "desc": "Cadena de acero inoxidable que atraviesa la oreja, con hojas en forma de espiga. Delicados y muy originales.",
-      "tags": [
-        "largos",
-        "diario",
-        "invitada"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Espiga",
-      "price": 8,
-      "img2": [
-        "imagenes/piezas/atenas-puesto.webp",
-        "imagenes/piezas/atenas-puesto-2.webp"
-      ]
-    },
-    {
-      "id": "aros-jade",
-      "img": "imagenes/piezas/kioto.webp",
-      "name": "Kioto",
-      "desc": "Aro de acero inoxidable con un disco verde jade y una cadenita.",
-      "tags": [
-        "aros",
-        "diario"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Aros jade",
-      "price": 8,
-      "img2": "imagenes/piezas/kioto-puesto.webp"
     },
     {
       "id": "pulsera-charm-perla",
@@ -1145,12 +1126,12 @@
       "img": "imagenes/piezas/salamanca-puesto.webp"
     },
     {
-      "id": "cascada-plata",
-      "img": "imagenes/piezas/santorini-puesto.webp"
+      "id": "perla-lapislazuli",
+      "img": "imagenes/piezas/oslo-puesto.webp"
     }
   ],
   "tipoFotos": {
-    "": "imagenes/piezas/estambul-puesto.webp",
+    "": "imagenes/piezas/lisboa-puesto.webp",
     "largos": "imagenes/piezas/venecia-puesto-2.webp",
     "aros": "imagenes/piezas/kioto-puesto.webp",
     "cortos": "imagenes/piezas/viena-puesto.webp",

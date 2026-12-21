@@ -29,8 +29,9 @@ document.getElementById('app').innerHTML=`
   <nav><span class="links" id="navlinks"><a href="#catalogo">Catálogo</a><a href="#como-funciona">Cómo funciona</a><a href="${IG}">Instagram</a><a href="#info" data-info="0">Información</a></span><button id="burger" class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button><button id="cartBtn" class="cartb" aria-label="Mi pedido">Mi pedido <span id="cartN">0</span></button><button id="editBtn" hidden>Editar</button></nav>
 </div></header>
 <section class="intro wrap"><h1 id="h1"></h1><h2 id="h2"></h2></section>
+<section class="looks" id="looks" aria-label="Piezas puestas"></section>
 <section id="catalogo"><div class="wrap">
-  <h2 class="sr">Catálogo</h2>
+  <h2 class="sec">Catálogo</h2>
   <div class="cats" id="chipsT" role="group" aria-label="Tipo de pieza"></div>
   <div class="fbar"><label class="fsel"><span>Ocasión</span><select id="selO" aria-label="Ocasión"></select></label><label class="fsel"><span>Metal</span><select id="selM" aria-label="Metal"></select></label><p class="count" id="count"></p></div>
   <div class="grid" id="grid"></div>
