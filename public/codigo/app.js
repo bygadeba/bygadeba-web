@@ -26,7 +26,7 @@ document.getElementById('app').innerHTML=`
 <div class="topbar">Hecho a mano en España</div>
 <header><div class="wrap">
   <a class="logo" href="#todo" aria-label="ByGadeba, inicio"><img src="${safeImg(D.logo)}" alt="ByGadeba"></a>
-  <nav><span class="links" id="navlinks"><a href="#catalogo">Catálogo</a><a href="#encargos" id="navEnc" hidden>Encargos</a><a href="#como-funciona">Cómo funciona</a><a href="${IG}">Instagram</a><a href="#info" data-info="0">Información</a></span><button id="burger" class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button><button id="cartBtn" class="cartb" aria-label="Mi pedido">Mi pedido <span id="cartN">0</span></button><button id="editBtn" hidden>Editar</button></nav>
+  <nav><span class="links" id="navlinks"><a href="#catalogo">Catálogo</a><a href="#encargos" id="navEnc" hidden>Encargos con historia</a><a href="#como-funciona">Cómo funciona</a><a href="${IG}">Instagram</a></span><button id="burger" class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button><button id="cartBtn" class="cartb" aria-label="Mi pedido">Mi pedido <span id="cartN">0</span></button><button id="editBtn" hidden>Editar</button></nav>
 </div></header>
 <section class="intro wrap"><h1 id="h1"></h1><h2 id="h2"></h2></section>
 <section class="looks" id="looks" aria-label="Piezas puestas"></section>
