@@ -32,7 +32,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Candelabro rojo",
-      "price": 12,
+      "price": 14,
       "img2": "imagenes/piezas/sevilla-rojo-puesto.webp"
     },
     {
@@ -49,7 +49,7 @@
       "status": "ok",
       "img": "imagenes/piezas/paris.webp",
       "sub": "Luna y perla",
-      "price": 12,
+      "price": 14,
       "img2": "imagenes/piezas/paris-puesto.webp"
     },
     {
@@ -64,7 +64,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Aros jade",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/kioto-puesto.webp"
     },
     {
@@ -80,7 +80,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Espiga",
-      "price": 8,
+      "price": 12,
       "img2": [
         "imagenes/piezas/atenas-puesto.webp",
         "imagenes/piezas/atenas-puesto-2.webp"
@@ -99,7 +99,7 @@
       "metal": "b",
       "status": "ok",
       "img": "imagenes/piezas/jaipur.webp",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/jaipur-puesto-3.webp"
     },
     {
@@ -116,7 +116,7 @@
       "status": "ok",
       "img": "imagenes/piezas/kobe.webp",
       "sub": "Perlas en cascada",
-      "price": 12,
+      "price": 14,
       "img2": "imagenes/piezas/kobe-puesto.webp"
     },
     {
@@ -132,7 +132,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Jardín de agua",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/positano-puesto.webp"
     },
     {
@@ -148,7 +148,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Luna de nácar",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/lisboa-puesto.webp"
     },
     {
@@ -164,7 +164,7 @@
       "status": "ok",
       "driveId": "1bx6Oj02Y8DlwQFiULPOXFBMaEo8uge1C",
       "sub": "Lentejuelas doradas",
-      "price": 12,
+      "price": 14,
       "img2": "imagenes/piezas/monaco-puesto.webp"
     },
     {
@@ -179,7 +179,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Estrellas oro",
-      "price": 12,
+      "price": 14,
       "img2": "imagenes/piezas/estocolmo-puesto.webp"
     },
     {
@@ -197,7 +197,7 @@
       "status": "ok",
       "img": "imagenes/piezas/montecarlo.webp",
       "sub": "Cadenas y perlas",
-      "price": 8,
+      "price": 12,
       "img2": [
         "imagenes/piezas/montecarlo-puesto.webp",
         "imagenes/piezas/montecarlo-puesto-2.webp"
@@ -216,7 +216,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Pétalos de nácar",
-      "price": 8,
+      "price": 12,
       "img2": [
         "imagenes/piezas/milan-puesto.webp",
         "imagenes/piezas/venecia-puesto-2.webp"
@@ -236,7 +236,7 @@
       "metal": "b",
       "status": "ok",
       "img": "imagenes/piezas/bali.webp",
-      "price": 12,
+      "price": 14,
       "img2": "imagenes/piezas/bali-puesto.webp"
     },
     {
@@ -252,7 +252,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Ondulado claro",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/salamanca-puesto.webp"
     },
     {
@@ -268,7 +268,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Cascada plateada",
-      "price": 12,
+      "price": 14,
       "img2": "imagenes/piezas/santorini-puesto-2.webp"
     },
     {
@@ -286,7 +286,7 @@
       "metal": "p",
       "status": "ok",
       "img": "imagenes/piezas/lyon.webp",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/lyon-puesto.webp"
     },
     {
@@ -303,7 +303,7 @@
       "status": "ok",
       "img": "imagenes/piezas/marrakech.webp",
       "sub": "Gota roja",
-      "price": 8
+      "price": 12
     },
     {
       "id": "orbita-amatista",
@@ -318,7 +318,7 @@
       "status": "ok",
       "img": "imagenes/piezas/praga.webp",
       "sub": "Órbita morada",
-      "price": 12
+      "price": 14
     },
     {
       "id": "aros-perla-azul",
@@ -334,7 +334,7 @@
       "status": "ok",
       "img": "imagenes/piezas/biarritz.webp",
       "sub": "aros perla y azul",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/biarritz-puesto.webp"
     },
     {
@@ -352,7 +352,7 @@
       "status": "ok",
       "img": "imagenes/piezas/brujas.webp",
       "sub": "Racimo de perlas",
-      "price": 8
+      "price": 12
     },
     {
       "id": "aros-tres-perlas",
@@ -369,7 +369,7 @@
       "status": "ok",
       "img": "imagenes/piezas/burdeos.webp",
       "sub": "Aros tres perlas",
-      "price": 8
+      "price": 12
     },
     {
       "id": "perla-lapislazuli",
@@ -385,7 +385,7 @@
       "status": "ok",
       "img": "imagenes/piezas/oslo.webp",
       "sub": "Perlas y azul noche",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/oslo-puesto.webp"
     },
     {
@@ -402,7 +402,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Candelabro turquesa",
-      "price": 12
+      "price": 14
     },
     {
       "id": "ambar",
@@ -417,7 +417,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Ámbar",
-      "price": 8
+      "price": 12
     },
     {
       "id": "gota-miel",
@@ -432,7 +432,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Gota de miel",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/siena-puesto.webp"
     },
     {
@@ -448,7 +448,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Rosa playa",
-      "price": 8
+      "price": 12
     },
     {
       "id": "estrella-mar-lila",
@@ -463,7 +463,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Estrella de mar lila",
-      "price": 8
+      "price": 12
     },
     {
       "id": "ojo-tigre",
@@ -477,7 +477,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Piedrecitas tostadas",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/el-cairo-puesto.webp"
     },
     {
@@ -493,7 +493,7 @@
       "metal": "d",
       "status": "ok",
       "sub": "Arco rosa y naranja",
-      "price": 12
+      "price": 14
     },
     {
       "id": "arco-naranja-jade",
@@ -508,7 +508,7 @@
       "metal": "d",
       "status": "ok",
       "sub": "Arco naranja y jade",
-      "price": 12
+      "price": 14
     },
     {
       "id": "howlita",
@@ -523,7 +523,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Lazo de piedrecitas",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/cadiz-puesto.webp"
     },
     {
@@ -540,7 +540,7 @@
       "status": "nostock",
       "driveId": "1ePRL2GKh2pHRM6P7ZU4fCTo-kLQkBBmh",
       "sub": "Martillado plata",
-      "price": 8
+      "price": 12
     },
     {
       "id": "granate-ondulado",
@@ -554,7 +554,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Ondulado granate",
-      "price": 8
+      "price": 12
     },
     {
       "id": "nacar-eslabon",
@@ -568,7 +568,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Eslabón y nácar",
-      "price": 8,
+      "price": 12,
       "img2": "imagenes/piezas/viena-puesto.webp"
     },
     {
@@ -583,7 +583,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Piedrecitas rojizas",
-      "price": 8
+      "price": 12
     },
     {
       "id": "azul-perla",
@@ -598,7 +598,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Azul y perla",
-      "price": 12
+      "price": 14
     },
     {
       "id": "estrellas-plata",
@@ -612,7 +612,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Estrellas plata",
-      "price": 12,
+      "price": 14,
       "img2": "imagenes/piezas/estocolmo-puesto.webp"
     },
     {
@@ -628,7 +628,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Perla y varilla",
-      "price": 12
+      "price": 14
     },
     {
       "id": "circulo-perla",
@@ -643,7 +643,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Círculo y perla",
-      "price": 8
+      "price": 12
     },
     {
       "id": "martillado-rubi",
@@ -658,7 +658,7 @@
       "metal": "b",
       "status": "nostock",
       "sub": "Martillado rubí",
-      "price": 8,
+      "price": 12,
       "img2": [
         "imagenes/piezas/granada-puesto.webp",
         "imagenes/piezas/granada-puesto-2.webp"
@@ -677,7 +677,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Perlas en columna",
-      "price": 8
+      "price": 12
     },
     {
       "id": "aros-perlas-barrocas",
@@ -692,7 +692,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Aros perla barroca",
-      "price": 8
+      "price": 12
     },
     {
       "id": "gota-nacar",
@@ -706,7 +706,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Gota de nácar",
-      "price": 8
+      "price": 12
     },
     {
       "id": "anillas-rojas",
@@ -721,7 +721,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Anillas rojas",
-      "price": 8
+      "price": 12
     },
     {
       "id": "anillas-turquesa",
@@ -736,7 +736,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Anillas turquesa",
-      "price": 8
+      "price": 12
     },
     {
       "id": "anillas-lila",
@@ -751,7 +751,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Anillas lila",
-      "price": 8
+      "price": 12
     },
     {
       "id": "estrella-mar-dorada",
@@ -765,7 +765,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Estrella de mar dorada",
-      "price": 8
+      "price": 12
     },
     {
       "id": "aros-estrellas-mix",
@@ -780,7 +780,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Constelación",
-      "price": 12
+      "price": 14
     },
     {
       "id": "pulsera-charm-perla",
@@ -795,7 +795,7 @@
       "status": "ok",
       "img": "imagenes/piezas/pulsera-mallorca.webp",
       "sub": "Pulsera charm perla",
-      "price": 8
+      "price": 12
     },
     {
       "id": "conjunto-pulsera-perlas",
@@ -812,7 +812,7 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-amsterdam.webp",
       "sub": "Pulsera y pendientes de perlas",
-      "price": 15,
+      "price": 20,
       "img2": "imagenes/piezas/viena-puesto.webp"
     },
     {
@@ -828,7 +828,7 @@
       "status": "ok",
       "img": "imagenes/piezas/collar-ibiza-coral.webp",
       "sub": "Collar concha coral",
-      "price": 12
+      "price": 14
     },
     {
       "id": "collar-concha-azul",
@@ -843,7 +843,7 @@
       "status": "ok",
       "img": "imagenes/piezas/collar-ibiza-azul.webp",
       "sub": "Collar concha azul",
-      "price": 12
+      "price": 14
     },
     {
       "id": "collar-concha-verde",
@@ -858,7 +858,7 @@
       "status": "ok",
       "img": "imagenes/piezas/collar-ibiza-verde.webp",
       "sub": "Collar concha verde",
-      "price": 12
+      "price": 14
     },
     {
       "id": "conjunto-concha-coral",
@@ -874,7 +874,7 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-ibiza-coral.webp",
       "sub": "Collar y aros de concha coral",
-      "price": 18
+      "price": 22
     },
     {
       "id": "conjunto-concha-azul",
@@ -890,7 +890,7 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-ibiza-azul.webp",
       "sub": "Collar y aros de concha azul",
-      "price": 18
+      "price": 22
     },
     {
       "id": "conjunto-concha-verde",
@@ -906,7 +906,7 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-ibiza-verde.webp",
       "sub": "Collar y aros de concha verde",
-      "price": 18
+      "price": 22
     },
     {
       "id": "conjunto-perla-azul",
@@ -923,7 +923,7 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-capri.webp",
       "sub": "Collar y pendientes de perla y azul",
-      "price": 15
+      "price": 20
     },
     {
       "id": "conjunto-lyon",
@@ -940,7 +940,7 @@
       "metal": "p",
       "status": "ok",
       "img": "imagenes/piezas/conjunto-lyon.webp",
-      "price": 15,
+      "price": 20,
       "img2": "imagenes/piezas/lyon-puesto.webp"
     },
     {
@@ -955,7 +955,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Collar jade",
-      "price": 10,
+      "price": 14,
       "img2": "imagenes/piezas/kioto-puesto.webp"
     },
     {
@@ -972,7 +972,7 @@
       "status": "ok",
       "img": "imagenes/piezas/collar-roma.webp",
       "sub": "Collar perlas",
-      "price": 12,
+      "price": 14,
       "img2": "imagenes/piezas/collar-roma-puesto.webp"
     },
     {
@@ -989,7 +989,7 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-kioto.webp",
       "sub": "Collar y aros jade",
-      "price": 15,
+      "price": 20,
       "img2": "imagenes/piezas/kioto-puesto.webp"
     },
     {
@@ -1006,7 +1006,7 @@
       "metal": "b",
       "status": "ok",
       "sub": "Collar y pendientes de perlas",
-      "price": 20,
+      "price": 22,
       "img2": "imagenes/piezas/collar-roma-puesto.webp"
     },
     {
@@ -1022,7 +1022,7 @@
       "metal": "d",
       "status": "ok",
       "sub": "Collar de láminas",
-      "price": 12,
+      "price": 14,
       "img2": "imagenes/piezas/collar-marbella-puesto.webp"
     }
   ],
