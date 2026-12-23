@@ -19,21 +19,39 @@
   ],
   "pieces": [
     {
-      "id": "candelabro-rojo",
-      "img": "imagenes/piezas/sevilla-rojo.webp",
-      "name": "Sevilla rojo",
-      "desc": "Botón martillado de acero inoxidable y aro bordado con cristalitos rojos, del que cuelgan gotas de vidrio rojo.",
+      "id": "petalos-nacar",
+      "img": "imagenes/piezas/venecia.webp",
+      "name": "Milán",
+      "desc": "Gancho de acero inoxidable con una cascada de pétalos nacarados que reflejan la luz.",
       "tags": [
         "largos",
-        "aros",
         "fiesta",
         "invitada"
       ],
       "metal": "b",
       "status": "ok",
-      "sub": "Candelabro rojo",
+      "sub": "Pétalos de nácar",
+      "price": 12,
+      "img2": [
+        "imagenes/piezas/milan-puesto.webp",
+        "imagenes/piezas/venecia-puesto-2.webp"
+      ]
+    },
+    {
+      "id": "lentejuelas",
+      "img": "imagenes/piezas/monaco.webp",
+      "name": "Mónaco",
+      "desc": "Barra larga de acero inoxidable con un racimo de lentejuelas doradas que se mueven y suenan. Llamativos y con mucho movimiento, perfectos para una noche de fiesta.",
+      "tags": [
+        "largos",
+        "fiesta"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "driveId": "1bx6Oj02Y8DlwQFiULPOXFBMaEo8uge1C",
+      "sub": "Lentejuelas doradas",
       "price": 14,
-      "img2": "imagenes/piezas/sevilla-rojo-puesto.webp"
+      "img2": "imagenes/piezas/monaco-puesto.webp"
     },
     {
       "id": "luna-perla",
@@ -152,26 +170,10 @@
       "img2": "imagenes/piezas/lisboa-puesto.webp"
     },
     {
-      "id": "lentejuelas",
-      "img": "imagenes/piezas/monaco.webp",
-      "name": "Mónaco",
-      "desc": "Barra larga de acero inoxidable con un racimo de lentejuelas doradas que se mueven y suenan.",
-      "tags": [
-        "largos",
-        "fiesta"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "driveId": "1bx6Oj02Y8DlwQFiULPOXFBMaEo8uge1C",
-      "sub": "Lentejuelas doradas",
-      "price": 14,
-      "img2": "imagenes/piezas/monaco-puesto.webp"
-    },
-    {
       "id": "estrellas-oro",
       "img": "imagenes/piezas/estocolmo.webp",
       "name": "Estocolmo",
-      "desc": "Aro de acero inoxidable con una estrella central y una lluvia de estrellitas.",
+      "desc": "Aro de acero inoxidable con una estrella central y una lluvia de estrellitas. Llenos de detalle: cada estrellita se monta a mano para que caigan en lluvia.",
       "tags": [
         "largos",
         "fiesta"
@@ -201,25 +203,6 @@
       "img2": [
         "imagenes/piezas/montecarlo-puesto.webp",
         "imagenes/piezas/montecarlo-puesto-2.webp"
-      ]
-    },
-    {
-      "id": "petalos-nacar",
-      "img": "imagenes/piezas/venecia.webp",
-      "name": "Milán",
-      "desc": "Gancho de acero inoxidable con una cascada de pétalos nacarados que reflejan la luz.",
-      "tags": [
-        "largos",
-        "fiesta",
-        "invitada"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Pétalos de nácar",
-      "price": 12,
-      "img2": [
-        "imagenes/piezas/milan-puesto.webp",
-        "imagenes/piezas/venecia-puesto-2.webp"
       ]
     },
     {
@@ -309,7 +292,7 @@
       "id": "orbita-amatista",
       "driveId": "1pxwWNOt4dg2wjqUCvEomzH98sIGKy2Oi",
       "name": "Praga",
-      "desc": "Barra fina de acero inoxidable con dos aros superpuestos y una bola de vidrio morado en el centro.",
+      "desc": "Barra fina de acero inoxidable con dos aros superpuestos y una bola de vidrio morado en el centro. Los dos aros se cruzan y se mueven con cada gesto.",
       "tags": [
         "largos",
         "fiesta"
@@ -387,22 +370,6 @@
       "sub": "Perlas y azul noche",
       "price": 12,
       "img2": "imagenes/piezas/oslo-puesto.webp"
-    },
-    {
-      "id": "candelabro-turquesa",
-      "img": "imagenes/piezas/sevilla-turquesa.webp",
-      "name": "Sevilla turquesa",
-      "desc": "Botón martillado de acero inoxidable y aro bordado con cristalitos turquesa, del que cuelgan gotas de vidrio tornasolado.",
-      "tags": [
-        "largos",
-        "aros",
-        "fiesta",
-        "invitada"
-      ],
-      "metal": "b",
-      "status": "ok",
-      "sub": "Candelabro turquesa",
-      "price": 14
     },
     {
       "id": "ambar",
@@ -484,7 +451,7 @@
       "id": "arco-rosa-naranja",
       "img": "imagenes/piezas/valencia-rosa.webp",
       "name": "Valencia rosa",
-      "desc": "Pareja asimétrica: barra y arco de acero inoxidable con cilindros de resina rosa y naranja y cristalitos.",
+      "desc": "Pareja asimétrica: barra y arco de acero inoxidable con cilindros de resina rosa y naranja y cristalitos. Cada pendiente es distinto: una pareja pensada para no pasar desapercibida.",
       "tags": [
         "largos",
         "fiesta",
@@ -499,7 +466,7 @@
       "id": "arco-naranja-jade",
       "img": "imagenes/piezas/valencia-verde.webp",
       "name": "Valencia verde",
-      "desc": "Pareja asimétrica: barra y arco de acero inoxidable con cilindros de resina naranja y verde agua.",
+      "desc": "Pareja asimétrica: barra y arco de acero inoxidable con cilindros de resina naranja y verde agua. Cada pendiente es distinto: una pareja pensada para no pasar desapercibida.",
       "tags": [
         "largos",
         "fiesta",
@@ -589,7 +556,7 @@
       "id": "azul-perla",
       "img": "imagenes/piezas/mykonos.webp",
       "name": "Mykonos",
-      "desc": "Barra de acero inoxidable con una perla y una bola de vidrio azul.",
+      "desc": "Barra de acero inoxidable con una perla y una bola de vidrio azul. La combinación clásica de perla y azul, elegante para el día a día y para una boda.",
       "tags": [
         "largos",
         "diario",
@@ -604,7 +571,7 @@
       "id": "estrellas-plata",
       "img": "imagenes/piezas/estocolmo-plata.webp",
       "name": "Estocolmo plata",
-      "desc": "Aro de acero inoxidable con una estrella central y una lluvia de estrellitas, en plateado.",
+      "desc": "Aro de acero inoxidable con una estrella central y una lluvia de estrellitas, en plateado. Llenos de detalle: cada estrellita se monta a mano para que caigan en lluvia.",
       "tags": [
         "largos",
         "fiesta"
@@ -619,7 +586,7 @@
       "id": "perla-varilla",
       "img": "imagenes/piezas/copenhague.webp",
       "name": "Copenhague",
-      "desc": "Varilla muy fina de acero inoxidable rematada con una perla. Minimalistas.",
+      "desc": "Varilla muy fina de acero inoxidable rematada con una perla. Minimalistas y elegantes: la perla queda suspendida justo bajo la oreja.",
       "tags": [
         "largos",
         "diario",
@@ -771,7 +738,7 @@
       "id": "aros-estrellas-mix",
       "img": "imagenes/piezas/reikiavik.webp",
       "name": "Reikiavik",
-      "desc": "Aros de acero inoxidable de los que caen cadenas llenas de estrellitas.",
+      "desc": "Aros de acero inoxidable de los que caen cadenas llenas de estrellitas. Cadenas largas y llenas de brillo que se mueven con cada paso.",
       "tags": [
         "largos",
         "aros",
@@ -780,6 +747,39 @@
       "metal": "b",
       "status": "ok",
       "sub": "Constelación",
+      "price": 14
+    },
+    {
+      "id": "candelabro-rojo",
+      "img": "imagenes/piezas/sevilla-rojo.webp",
+      "name": "Sevilla rojo",
+      "desc": "Botón martillado de acero inoxidable y aro bordado con cristalitos rojos, del que cuelgan gotas de vidrio rojo. Cada cristalito se borda a mano, uno a uno.",
+      "tags": [
+        "largos",
+        "aros",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Candelabro rojo",
+      "price": 14,
+      "img2": "imagenes/piezas/sevilla-rojo-puesto.webp"
+    },
+    {
+      "id": "candelabro-turquesa",
+      "img": "imagenes/piezas/sevilla-turquesa.webp",
+      "name": "Sevilla turquesa",
+      "desc": "Botón martillado de acero inoxidable y aro bordado con cristalitos turquesa, del que cuelgan gotas de vidrio tornasolado. Cada cristalito se borda a mano, uno a uno.",
+      "tags": [
+        "largos",
+        "aros",
+        "fiesta",
+        "invitada"
+      ],
+      "metal": "b",
+      "status": "ok",
+      "sub": "Candelabro turquesa",
       "price": 14
     },
     {
@@ -813,7 +813,8 @@
       "img": "imagenes/piezas/conjunto-amsterdam.webp",
       "sub": "Pulsera y pendientes de perlas",
       "price": 20,
-      "img2": "imagenes/piezas/viena-puesto.webp"
+      "img2": "imagenes/piezas/viena-puesto.webp",
+      "sep": 24
     },
     {
       "id": "collar-concha-coral",
@@ -874,7 +875,8 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-ibiza-coral.webp",
       "sub": "Collar y aros de concha coral",
-      "price": 22
+      "price": 22,
+      "sep": 26
     },
     {
       "id": "conjunto-concha-azul",
@@ -890,7 +892,8 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-ibiza-azul.webp",
       "sub": "Collar y aros de concha azul",
-      "price": 22
+      "price": 22,
+      "sep": 26
     },
     {
       "id": "conjunto-concha-verde",
@@ -906,7 +909,8 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-ibiza-verde.webp",
       "sub": "Collar y aros de concha verde",
-      "price": 22
+      "price": 22,
+      "sep": 26
     },
     {
       "id": "conjunto-perla-azul",
@@ -923,7 +927,8 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-capri.webp",
       "sub": "Collar y pendientes de perla y azul",
-      "price": 20
+      "price": 20,
+      "sep": 26
     },
     {
       "id": "conjunto-lyon",
@@ -941,13 +946,14 @@
       "status": "ok",
       "img": "imagenes/piezas/conjunto-lyon.webp",
       "price": 20,
-      "img2": "imagenes/piezas/lyon-puesto.webp"
+      "img2": "imagenes/piezas/lyon-puesto.webp",
+      "sep": 26
     },
     {
       "id": "collar-jade",
       "img": "imagenes/piezas/collar-kioto.webp",
       "name": "Collar Kioto",
-      "desc": "Cadena fina de acero inoxidable con un disco verde jade.",
+      "desc": "Cadena fina de acero inoxidable con un disco verde jade. Delicado para llevarlo solo o combinado con los aros Kioto.",
       "tags": [
         "collares",
         "diario"
@@ -962,7 +968,7 @@
       "id": "collar-perlas",
       "driveId": "1FDL5GH5-eqgXAkONQtSmbmuOJFzJd7f6",
       "name": "Collar Roma",
-      "desc": "Cadena fina de acero inoxidable con perlas en el centro.",
+      "desc": "Cadena fina de acero inoxidable con perlas en el centro. Sencillo y elegante, combina con todo.",
       "tags": [
         "collares",
         "diario",
@@ -990,7 +996,8 @@
       "img": "imagenes/piezas/conjunto-kioto.webp",
       "sub": "Collar y aros jade",
       "price": 20,
-      "img2": "imagenes/piezas/kioto-puesto.webp"
+      "img2": "imagenes/piezas/kioto-puesto.webp",
+      "sep": 26
     },
     {
       "id": "conjunto-perlas",
@@ -1007,13 +1014,14 @@
       "status": "ok",
       "sub": "Collar y pendientes de perlas",
       "price": 22,
-      "img2": "imagenes/piezas/collar-roma-puesto.webp"
+      "img2": "imagenes/piezas/collar-roma-puesto.webp",
+      "sep": 26
     },
     {
       "id": "collar-lluvia",
       "img": "imagenes/piezas/collar-marbella.webp",
       "name": "Collar Marbella",
-      "desc": "Cadena en Y de acero inoxidable con tres láminas que caen en vertical.",
+      "desc": "Cadena en Y de acero inoxidable con tres láminas que caen en vertical. Las láminas se mueven y reflejan la luz.",
       "tags": [
         "collares",
         "diario",

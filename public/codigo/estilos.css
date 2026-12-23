@@ -353,3 +353,7 @@ body[data-view="encargos"] #encargos,body[data-view="como-funciona"] #como-funci
 
 #addCart.dis{background:transparent;color:var(--soft);border-color:var(--line)}
 .qadd.dis{opacity:.45}
+
+.dsep{margin:-6px 0 6px;font-size:14px;color:var(--soft);font-style:italic}
+.dmat{margin:0 0 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.price .sep{font-style:italic;font-weight:400;font-size:.82em;color:var(--soft)}
