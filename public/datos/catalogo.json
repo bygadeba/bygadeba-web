@@ -1159,7 +1159,7 @@
         "## Cookies",
         "Esta web solo usa cookies de analítica si las aceptas en el aviso que aparece al entrar. Sin tu permiso no se instala ninguna.",
         "- Cookies técnicas: la web guarda en tu navegador tu carrito y tu elección sobre las cookies. Son necesarias para que funcione y no requieren permiso.",
-        "- Cookies de analítica (Google Analytics, a través de Google Tag Manager), de Google Ireland Limited: sirven para saber cuántas personas visitan la web, desde dónde llegan y qué piezas se ven más, de forma estadística. Se llaman _ga y _ga_*, y duran hasta 2 años. Google puede tratar estos datos fuera de la Unión Europea con las garantías del RGPD. No uso cookies de publicidad.",
+        "- Cookies de analítica (Google Analytics), de Google Ireland Limited: sirven para saber cuántas personas visitan la web, desde dónde llegan y qué piezas se ven más, de forma estadística. Se llaman _ga y _ga_*, y duran hasta 2 años. Google puede tratar estos datos fuera de la Unión Europea con las garantías del RGPD. No uso cookies de publicidad.",
         "Puedes aceptar o rechazar las cookies de analítica, y cambiar de opinión cuando quieras desde el enlace «Cookies» del pie de la web. También puedes borrarlas desde los ajustes de tu navegador. Más información sobre cómo trata Google los datos: policies.google.com/privacy."
       ]
     }
@@ -1207,5 +1207,5 @@
       "text": "Guardaba las perlas sueltas de una pulsera de su madre que se había roto. Eran muchas, y a ella le encantan, así que hicimos varios pares para ir cambiándolos en su día a día: ligeros y con movimiento.\n\nAsí lleva siempre consigo un cachito de su madre."
     }
   ],
-  "gaId": "GTM-56585TB3"
+  "gaId": "G-HXV5KC1HDP"
 }
