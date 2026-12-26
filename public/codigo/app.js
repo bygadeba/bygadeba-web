@@ -12,7 +12,7 @@ const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigi
 const hasP=p=>typeof p.price=='number'&&p.price>0;
 const canBuy=p=>p.status=='ok';
 const NOSTOCK='Ahora mismo no tengo material para esta pieza, pero puede volver a estar disponible en unos días. Escríbeme y te aviso.';
-const IG='https://www.instagram.com/bygadeba/', DM='https://ig.me/m/bygadeba', MAIL='bygadeba@gmail.com';const GA=(typeof D!=='undefined'&&/^G-[A-Z0-9]{4,}$/.test(D.gaId||''))?D.gaId:'';
+const IG='https://www.instagram.com/bygadeba/', DM='https://ig.me/m/bygadeba', MAIL='bygadeba@gmail.com';const GA=(typeof D!=='undefined'&&/^(G|GTM)-[A-Z0-9]{4,}$/.test(D.gaId||''))?D.gaId:'';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeImg=u=>typeof u=='string'&&(/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)||/^imagenes\/[a-z0-9\-\/]+\.(webp|png|jpg)$/.test(u))?u:'';
 const STATIC=typeof window.claude=='undefined';
@@ -62,7 +62,7 @@ document.getElementById('app').innerHTML=`
 </div></section>
 <footer><div class="wrap"><h2>Hecho a mano en España</h2><a href="${IG}">Conócenos</a>
   <nav class="flegal" id="flegal"></nav></div></footer>
-<div id="ckb" class="ckb" role="dialog" aria-label="Cookies" hidden><p>Uso cookies de Google Analytics para saber cuánta gente visita la web y qué piezas gustan más. Solo se activan si las aceptas. <a href="#info" data-info="4">Más información</a></p><div class="ckbtns"><button type="button" id="ckNo">Rechazar</button><button type="button" id="ckYes">Aceptar</button></div></div>
+<div id="ckb" class="ckb" role="dialog" aria-label="Cookies" hidden><p>Uso cookies de analítica de Google para saber cuánta gente visita la web y qué piezas gustan más. Solo se activan si las aceptas. <a href="#info" data-info="4">Más información</a></p><div class="ckbtns"><button type="button" id="ckNo">Rechazar</button><button type="button" id="ckYes">Aceptar</button></div></div>
 <dialog id="idlg"><div class="form legal">
   <button class="btn x" id="iclose" aria-label="Cerrar">✕</button>
   <h3>Información</h3>
@@ -430,7 +430,7 @@ if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href)}catch(_){return}if(/^https?:$/.test(u.protocol)&&u.host!=location.host){a.target='_blank';a.rel='noopener'}},true);
 document.querySelectorAll('a[href^="http"]').forEach(a=>{if(new URL(a.href).host!=location.host){a.target='_blank';a.rel='noopener'}});
 /* Google Analytics con consentimiento */
-function loadGA(){if(!GA||window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA,{anonymize_ip:true});const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);document.head.appendChild(sc)}
+function loadGA(){if(!GA||window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());const sc=document.createElement('script');sc.async=true;if(GA.startsWith('GTM-')){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});sc.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(GA)}else{gtag('config',GA);sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA)}document.head.appendChild(sc)}
 function ckGet(){try{return localStorage.getItem('bgd-cookies')}catch(e){return null}}
 function ckSet(v){try{localStorage.setItem('bgd-cookies',v)}catch(e){}}
 if(GA){const c=ckGet();if(c=='si')loadGA();else if(c!='no')$('ckb').hidden=false;
