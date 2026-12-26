@@ -437,4 +437,19 @@ if(GA){const c=ckGet();if(c=='si')loadGA();else if(c!='no')$('ckb').hidden=false
  $('ckYes').onclick=()=>{ckSet('si');$('ckb').hidden=true;loadGA()};
  $('ckNo').onclick=()=>{const was=ckGet()=='si';ckSet('no');$('ckb').hidden=true;if(was){document.cookie.split(';').forEach(k=>{const n=k.split('=')[0].trim();if(/^_ga/.test(n))['',location.hostname,'.'+location.hostname.replace(/^www\./,'')].forEach(d=>document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:''))});location.reload()}};
  document.addEventListener('click',e=>{if(e.target.closest('#ckCfg')){e.preventDefault();$('ckb').hidden=false}})}
+/* Eventos de Analytics (solo si se aceptaron las cookies) */
+const track=(n,p)=>{try{if(window.gtag)gtag('event',n,p||{})}catch(e){}};
+const itemOf=p=>({item_id:p.id,item_name:p.name,price:p.price,item_category:(p.tags||[])[0]||''});
+const cartItems=()=>cart.map(c=>{const p=byId(c.id);return p?{...itemOf(p),quantity:c.q,item_variant:c.m=='p'?'plateado':'dorado'}:null}).filter(Boolean);
+const cartValue=()=>cart.reduce((t,c)=>{const p=byId(c.id);return t+(p&&p.price?p.price*c.q:0)},0);
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('#addCart')){const p=list[cur]&&list[cur].p;if(p&&canBuy(p))track('add_to_cart',{currency:'EUR',value:p.price,items:[itemOf(p)]})}
+  else if(t.closest('.qadd')){const k=+t.closest('.qadd').dataset.a,p=list[k]&&list[k].p;if(p&&canBuy(p))track('add_to_cart',{currency:'EUR',value:p.price,items:[itemOf(p)]})}
+  else if(t.closest('#cartBtn'))track('view_cart',{currency:'EUR',value:cartValue(),items:cartItems()});
+  else if(t.closest('#sendIG')||t.closest('#sendMail'))track('generate_lead',{currency:'EUR',value:cartValue(),method:t.closest('#sendIG')?'instagram':'email',items:cartItems()});
+  else if(t.closest('.card .open,.card .ph'))setTimeout(()=>{const p=list[cur]&&list[cur].p;if(p&&$('dlg').open)track('view_item',{currency:'EUR',value:p.price,items:[itemOf(p)]})},0);
+  else if(t.closest('[data-look]'))setTimeout(()=>{const p=list[cur]&&list[cur].p;if(p)track('view_item',{currency:'EUR',value:p.price,items:[itemOf(p)]})},0);
+  else{const a=t.closest('a[href]');if(a&&/instagram\.com|ig\.me/.test(a.href))track('click_instagram',{link_url:a.href})}
+},true);
 }
