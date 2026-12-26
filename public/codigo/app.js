@@ -12,7 +12,7 @@ const eur=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{minimumFractionDigi
 const hasP=p=>typeof p.price=='number'&&p.price>0;
 const canBuy=p=>p.status=='ok';
 const NOSTOCK='Ahora mismo no tengo material para esta pieza, pero puede volver a estar disponible en unos días. Escríbeme y te aviso.';
-const IG='https://www.instagram.com/bygadeba/', DM='https://ig.me/m/bygadeba', MAIL='bygadeba@gmail.com';
+const IG='https://www.instagram.com/bygadeba/', DM='https://ig.me/m/bygadeba', MAIL='bygadeba@gmail.com';const GA=(typeof D!=='undefined'&&/^G-[A-Z0-9]{4,}$/.test(D.gaId||''))?D.gaId:'';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeImg=u=>typeof u=='string'&&(/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)||/^imagenes\/[a-z0-9\-\/]+\.(webp|png|jpg)$/.test(u))?u:'';
 const STATIC=typeof window.claude=='undefined';
@@ -62,6 +62,7 @@ document.getElementById('app').innerHTML=`
 </div></section>
 <footer><div class="wrap"><h2>Hecho a mano en España</h2><a href="${IG}">Conócenos</a>
   <nav class="flegal" id="flegal"></nav></div></footer>
+<div id="ckb" class="ckb" role="dialog" aria-label="Cookies" hidden><p>Uso cookies de Google Analytics para saber cuánta gente visita la web y qué piezas gustan más. Solo se activan si las aceptas. <a href="#info" data-info="4">Más información</a></p><div class="ckbtns"><button type="button" id="ckNo">Rechazar</button><button type="button" id="ckYes">Aceptar</button></div></div>
 <dialog id="idlg"><div class="form legal">
   <button class="btn x" id="iclose" aria-label="Cerrar">✕</button>
   <h3>Información</h3>
@@ -210,7 +211,7 @@ renderTexts();fromHash();
 {const f=(D.feed||[]).filter(u=>safeImg(u));$('iggrid').innerHTML=f.length?f.map(u=>`<a href="${IG}" aria-label="Publicación de @bygadeba en Instagram"><img loading="lazy" class="worn" src="${esc(safeImg(u))}" alt="Publicación de @bygadeba"></a>`).join(''):''}
 /* información legal */
 {const L=D.legal||[];
- $('flegal').innerHTML=L.map((x,i)=>`<a href="#info" data-info="${i}">${esc(x.t)}</a>`).join('')+`<a href="mailto:bygadeba@gmail.com?subject=${encodeURIComponent('Desisto de mi pedido')}&body=${encodeURIComponent('Hola Ángela:\n\nTe comunico que desisto de mi contrato de venta de la siguiente pieza: \nPedido el (fecha): \nRecibido el (fecha): \nNombre: \nDirección: \n\nGracias.')}">Desistir del contrato</a>`;
+ $('flegal').innerHTML=L.map((x,i)=>`<a href="#info" data-info="${i}">${esc(x.t)}</a>`).join('')+`${GA?`<a href="#" id="ckCfg">Cookies</a>`:''}<a href="mailto:bygadeba@gmail.com?subject=${encodeURIComponent('Desisto de mi pedido')}&body=${encodeURIComponent('Hola Ángela:\n\nTe comunico que desisto de mi contrato de venta de la siguiente pieza: \nPedido el (fecha): \nRecibido el (fecha): \nNombre: \nDirección: \n\nGracias.')}">Desistir del contrato</a>`;
  $('ltabs').innerHTML=L.map((x,i)=>`<button data-li="${i}">${esc(x.t)}</button>`).join('');
  const showL=i=>{$('ltabs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('lbody').innerHTML=(L[i]?.p||[]).map(t=>t.startsWith('## ')?`<h4>${esc(t.slice(3))}</h4>`:t.startsWith('- ')?`<p class="li">${esc(t.slice(2))}</p>`:`<p>${esc(t)}</p>`).join('');$('lbody').scrollTop=0};
  document.addEventListener('click',e=>{const a=e.target.closest('[data-info]');if(!a)return;e.preventDefault();document.body.classList.remove('menu');if(!$('idlg').open)$('idlg').showModal();showL(+a.dataset.info)});
@@ -428,4 +429,12 @@ if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href)}catch(_){return}if(/^https?:$/.test(u.protocol)&&u.host!=location.host){a.target='_blank';a.rel='noopener'}},true);
 document.querySelectorAll('a[href^="http"]').forEach(a=>{if(new URL(a.href).host!=location.host){a.target='_blank';a.rel='noopener'}});
+/* Google Analytics con consentimiento */
+function loadGA(){if(!GA||window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA,{anonymize_ip:true});const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);document.head.appendChild(sc)}
+function ckGet(){try{return localStorage.getItem('bgd-cookies')}catch(e){return null}}
+function ckSet(v){try{localStorage.setItem('bgd-cookies',v)}catch(e){}}
+if(GA){const c=ckGet();if(c=='si')loadGA();else if(c!='no')$('ckb').hidden=false;
+ $('ckYes').onclick=()=>{ckSet('si');$('ckb').hidden=true;loadGA()};
+ $('ckNo').onclick=()=>{const was=ckGet()=='si';ckSet('no');$('ckb').hidden=true;if(was){document.cookie.split(';').forEach(k=>{const n=k.split('=')[0].trim();if(/^_ga/.test(n))['',location.hostname,'.'+location.hostname.replace(/^www\./,'')].forEach(d=>document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:''))});location.reload()}};
+ document.addEventListener('click',e=>{if(e.target.closest('#ckCfg')){e.preventDefault();$('ckb').hidden=false}})}
 }
