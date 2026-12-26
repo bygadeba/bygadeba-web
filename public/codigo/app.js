@@ -3,6 +3,8 @@ const HEAD="<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\"
 const DATA=JSON.parse(document.getElementById('data').textContent);
 let D=structuredClone(DATA); // borrador de edición
 const TIPO=[['largos','Largos'],['aros','Aros'],['cortos','Cortos'],['collares','Collares'],['pulseras','Pulseras'],['conjuntos','Conjuntos']];
+const CATP={largos:'/pendientes-largos',aros:'/pendientes-de-aro',cortos:'/pendientes-cortos',collares:'/collares',pulseras:'/pulseras',conjuntos:'/conjuntos'};
+const pathTipo=()=>Object.keys(CATP).find(k=>CATP[k]==location.pathname.replace(/\/+$/,''))||'';
 const OCC=[['diario','Diario'],['fiesta','Fiesta'],['verano','Verano'],['invitada','Invitada']];
 const TL=Object.fromEntries([...TIPO,...OCC]);
 const MET=[['','Todos'],['d','Dorado'],['p','Plateado']];
@@ -19,15 +21,15 @@ const STATIC=typeof window.claude=='undefined';
 const $=id=>document.getElementById(id);
 const imgsOf=p=>[p.img,...(Array.isArray(p.img2)?p.img2:[p.img2])].filter(x=>safeImg(x));
 const img2First=p=>Array.isArray(p.img2)?p.img2[0]:p.img2;
-let tipo='',occ='',met='',list=[],cur=0,editing=false,dirty=0,editIdx=-1,pendingImg=null,pendingImg2=[],curImg=0;
+let urlBeforeDlg=null;let tipo='',occ='',met='',list=[],cur=0,editing=false,dirty=0,editIdx=-1,pendingImg=null,pendingImg2=[],curImg=0;
 let artifactNS=null,assetsNS=null;
 
 /* ---------- estructura ---------- */
 document.getElementById('app').innerHTML=`
 <div class="topbar">Hecho a mano en España</div>
 <header><div class="wrap">
-  <a class="logo" href="#todo" aria-label="ByGadeba, inicio"><img src="${safeImg(D.logo)}" alt="ByGadeba"></a>
-  <nav><span class="links" id="navlinks"><a href="#catalogo">Catálogo</a><a href="#encargos" id="navEnc" hidden>Encargos con historia</a><a href="#como-funciona">Cómo funciona</a></span><button id="burger" class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button><button id="cartBtn" class="cartb" aria-label="Mi pedido">Mi pedido <span id="cartN">0</span></button><button id="editBtn" hidden>Editar</button></nav>
+  <a class="logo" href="/" aria-label="ByGadeba, inicio"><img src="${safeImg(D.logo)}" alt="ByGadeba"></a>
+  <nav><span class="links" id="navlinks"><a href="/#catalogo">Catálogo</a><a href="/encargos" id="navEnc" hidden>Encargos con historia</a><a href="/como-funciona">Cómo funciona</a></span><button id="burger" class="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button><button id="cartBtn" class="cartb" aria-label="Mi pedido">Mi pedido <span id="cartN">0</span></button><button id="editBtn" hidden>Editar</button></nav>
 </div></header>
 <section class="intro wrap"><h1 id="h1"></h1><h2 id="h2"></h2></section>
 <section class="looks" id="looks" aria-label="Piezas puestas"></section>
@@ -42,12 +44,12 @@ document.getElementById('app').innerHTML=`
   <p class="lead">Piezas únicas hechas a partir de pedacitos de vuestras historias.</p>
   <div class="enc" id="encList"></div>
   <p class="encinv">¿Tienes algo guardado con historia? <a href="${DM}">Cuéntamela</a></p>
-  <p class="pgback"><a href="#catalogo">← Volver al catálogo</a></p>
+  <p class="pgback"><a href="/#catalogo">← Volver al catálogo</a></p>
 </div></section>
 <section id="como-funciona"><div class="wrap">
   <h2 class="sec" id="howTitle"></h2><p class="lead" id="howLead"></p>
   <div class="opts" id="opts"></div>
-  <p class="pgback"><a href="#catalogo">← Volver al catálogo</a></p>
+  <p class="pgback"><a href="/#catalogo">← Volver al catálogo</a></p>
 </div></section>
 <section id="instagram"><div class="wrap">
   <h2 class="sec">Sígueme en Instagram</h2>
@@ -168,17 +170,17 @@ $('chipsT').innerHTML=[['','Ver todo'],...TIPO].map(([k,l])=>{const f=safeImg((D
 $('selO').innerHTML=[['','Todas'],...OCC].map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
 $('selM').innerHTML=MET.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
 function renderEnc(){const E=(D.encargos||[]).filter(x=>safeImg(x.img));$('encargos').hidden=$('navEnc').hidden=!E.length;$('encList').innerHTML=E.map(x=>`<article><img loading="lazy" src="${esc(safeImg(x.img))}" alt="${esc(x.title)}"><div><h3>${esc(x.title)}</h3>${String(x.text||'').split(/\n\s*\n/).map(t=>`<p>${esc(t)}</p>`).join('')}</div></article>`).join('')}
-function renderLooks(){if(!$('looks'))return;const L=(D.looks||[]).filter(x=>safeImg(x.img)&&D.pieces.some(p=>p.id==x.id&&p.status!='off'));$('looks').hidden=!L.length;$('looks').innerHTML=`<div class="lk">${L.map(x=>{const p=D.pieces.find(q=>q.id==x.id);return `<button data-look="${esc(x.id)}"><img loading="lazy" src="${esc(safeImg(x.img))}" alt="${esc(p.name)} puesto"><span>${esc(p.name)}</span></button>`}).join('')}</div>`}
+function renderLooks(){if(!$('looks'))return;const L=(D.looks||[]).filter(x=>safeImg(x.img)&&D.pieces.some(p=>p.id==x.id&&p.status!='off'));$('looks').hidden=!L.length;$('looks').innerHTML=`<div class="lk">${L.map(x=>{const p=D.pieces.find(q=>q.id==x.id);return `<button data-look="${esc(x.id)}"><img loading="lazy" src="${esc(safeImg(x.img))}" alt="${esc(p.name+(p.sub?', '+p.sub.toLowerCase():''))} (puesto)"><span>${esc(p.name)}</span></button>`}).join('')}</div>`}
 if($('looks'))$('looks').onclick=e=>{const b=e.target.closest('[data-look]');if(!b)return;let k=list.findIndex(x=>x.p.id==b.dataset.look);if(k<0){tipo='';occ='';met='';render();k=list.findIndex(x=>x.p.id==b.dataset.look)}if(k<0)return;show(k);const lk=(D.looks||[]).find(x=>x.id==b.dataset.look);const j=imgsOf(list[k].p).indexOf(lk&&lk.img);setImg(j>0?j:1);dlg.showModal()};
 function render(){
   list=D.pieces.map((p,i)=>({p,i})).filter(({p})=>(editing||p.status!='off')&&(!tipo||p.tags.includes(tipo))&&(!occ||p.tags.includes(occ))&&(!met||p.metal==met||p.metal=='b'));if(!editing)list=groupFam(list);
   document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==tipo));
   $('selO').value=occ;$('selM').value=met;$('selO').classList.toggle('on',!!occ);$('selM').classList.toggle('on',!!met);
   $('count').textContent=list.length+(list.length==1?' pieza':' piezas');
-  renderLooks();renderEnc();$('grid').innerHTML=list.length?list.map(({p},k)=>`<div class="card ${p.status=='sold'?'sold':''} ${p.status=='off'?'off':''}"><div class="ph" data-k="${k}">${p.status!='ok'?`<span class="badge ${p.status}">${ST[p.status]}</span>`:''}<div class="trk">${imgsOf(p).map((u,j)=>`<img loading="lazy" class="${j?'worn':''}" src="${esc(safeImg(u))}" alt="${esc(p.name)}${j?' puesto':''}">`).join('')}</div>${imgsOf(p).length>1?`<div class="dots">${imgsOf(p).map((_,j)=>`<i class="${j?'':'on'}"></i>`).join('')}</div><button class="arr prev" aria-label="Foto anterior">‹</button><button class="arr next" aria-label="Foto siguiente">›</button>`:''}</div><button class="open" data-k="${k}"><h3>${esc(p.name)}</h3>${p.sub?`<small class="sub">${esc(p.sub.toLowerCase())}</small>`:''}${hasP(p)?`<span class="price">${eur(p.price)}${p.sep>p.price?` <em class="sep">· por separado ${eur(p.sep)}</em>`:''}</span>`:''}<small>${esc(desc(p))}</small></button>${(canBuy(p)||p.status=='nostock')&&!editing?`<button class="qadd${canBuy(p)?'':' dis'}" data-a="${k}" aria-label="Añadir ${esc(p.name)} a mi pedido" title="Añadir a mi pedido"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11.5v5M9.5 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`:''}</div>`).join(''):'<p class="empty">No hay piezas en esta categoría ahora mismo.</p>';
+  renderLooks();renderEnc();$('grid').innerHTML=list.length?list.map(({p},k)=>`<div class="card ${p.status=='sold'?'sold':''} ${p.status=='off'?'off':''}"><div class="ph" data-k="${k}">${p.status!='ok'?`<span class="badge ${p.status}">${ST[p.status]}</span>`:''}<div class="trk">${imgsOf(p).map((u,j)=>`<img loading="lazy" class="${j?'worn':''}" src="${esc(safeImg(u))}" alt="${esc(p.name+(p.sub?', '+p.sub.toLowerCase():''))}${j?' (puesto)':''}">`).join('')}</div>${imgsOf(p).length>1?`<div class="dots">${imgsOf(p).map((_,j)=>`<i class="${j?'':'on'}"></i>`).join('')}</div><button class="arr prev" aria-label="Foto anterior">‹</button><button class="arr next" aria-label="Foto siguiente">›</button>`:''}</div><button class="open" data-k="${k}"><h3>${esc(p.name)}</h3>${p.sub?`<small class="sub">${esc(p.sub.toLowerCase())}</small>`:''}${hasP(p)?`<span class="price">${eur(p.price)}${p.sep>p.price?` <em class="sep">· por separado ${eur(p.sep)}</em>`:''}</span>`:''}<small>${esc(desc(p))}</small></button>${(canBuy(p)||p.status=='nostock')&&!editing?`<button class="qadd${canBuy(p)?'':' dis'}" data-a="${k}" aria-label="Añadir ${esc(p.name)} a mi pedido" title="Añadir a mi pedido"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11.5v5M9.5 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`:''}</div>`).join(''):'<p class="empty">No hay piezas en esta categoría ahora mismo.</p>';
 }
-function fromHash(){const h=location.hash.slice(1);if(h.startsWith('pedido--')){if(!$('grid').children.length)render();return}if(TIPO.some(c=>c[0]==h)){tipo=h;occ='';render()}else if(OCC.some(c=>c[0]==h)){occ=h;tipo='';render()}else render()}
-function setHash(){const h=tipo&&!occ?tipo:occ&&!tipo?occ:'';history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
+function fromHash(){const h=location.hash.slice(1);const pt=pathTipo();if(pt&&!TIPO.some(c=>c[0]==h)&&!OCC.some(c=>c[0]==h)&&!h.startsWith('pedido--')){tipo=pt;render();return}if(pt&&OCC.some(c=>c[0]==h)){tipo=pt;occ=h;render();return}if(h.startsWith('pedido--')){if(!$('grid').children.length)render();return}if(TIPO.some(c=>c[0]==h)){tipo=h;occ='';render()}else if(OCC.some(c=>c[0]==h)){occ=h;tipo='';render()}else render()}
+function setHash(){const base=(tipo&&CATP[tipo])||(document.body.dataset.view?location.pathname:'/');const p=(location.pathname.startsWith('/pieza/')?'/':base)+location.search+(occ?'#'+occ:'');history.replaceState(null,'',p);document.title=tipo?TIPO.find(c=>c[0]==tipo)[1]+' hechos a mano | ByGadeba':'ByGadeba · Pendientes y joyas hechos a mano en España'}
 $('chipsT').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tipo=b.dataset.t;setHash();render()};
 $('selO').onchange=e=>{occ=e.target.value;setHash();render()};
 $('selM').onchange=e=>{met=e.target.value;render()};
@@ -190,18 +192,26 @@ const famKey=p=>p.name.toLowerCase().replace(/^(collar|conjunto|pulsera)\s+/,'')
 const colKey=p=>(p.name.toLowerCase().match(/\s(rojo|roja|turquesa|lila|rosa|verde|azul|coral|plata)$/)||[,''])[1];
 function groupFam(L){const out=[],seen=new Set();L.forEach(x=>{const k=famKey(x.p);if(seen.has(k))return;seen.add(k);const F=L.filter(y=>famKey(y.p)==k),cs=[];F.forEach(y=>{if(!cs.includes(colKey(y.p)))cs.push(colKey(y.p))});cs.forEach(c=>F.forEach(y=>{if(colKey(y.p)==c)out.push(y)}))});return out}
 function matLine(p){const t=(p.desc||'').toLowerCase(),M=[];const add=(re,l)=>{if(re.test(t)&&!M.includes(l))M.push(l)};add(/acero/,'Acero inoxidable');add(/perla/,'perlas');add(/n[áa]car|nacarad/,'nácar');add(/concha/,'concha natural');add(/vidrio|cristalit/,'vidrio');add(/resina/,'resina');add(/piedr/,'piedra');add(/lentejuela/,'lentejuelas');M.push('hecho a mano');const s=M.join(' · ');return s.charAt(0).toUpperCase()+s.slice(1)}
-function show(k){cur=(k+list.length)%list.length;const p=list[cur].p;setImg(0);$('dname').textContent=p.name;$('dsub').textContent=(p.sub||'').toLowerCase();$('dtags').textContent=desc(p)+(p.status=='sold'?' · Vendida':'')+(metalLine(p)?'. '+metalLine(p):'');$('ddesc').textContent=p.desc;$('dprice').textContent=hasP(p)?eur(p.price):'';$('dsep').hidden=!(p.sep>p.price);$('dsep').textContent=p.sep>p.price?'Por separado, '+eur(p.sep):'';$('dmat').textContent=matLine(p);$('dstock').hidden=p.status!='nostock';$('dstock').textContent=NOSTOCK;drawAdd(p)}
+function show(k){cur=(k+list.length)%list.length;const p=list[cur].p;if(!editing){if(urlBeforeDlg===null)urlBeforeDlg=location.pathname+location.search+location.hash;history.replaceState(null,'','/pieza/'+p.id);document.title=p.name+' · '+(p.sub||'')+' | ByGadeba'}setImg(0);$('dname').textContent=p.name;$('dsub').textContent=(p.sub||'').toLowerCase();$('dtags').textContent=desc(p)+(p.status=='sold'?' · Vendida':'')+(metalLine(p)?'. '+metalLine(p):'');$('ddesc').textContent=p.desc;$('dprice').textContent=hasP(p)?eur(p.price):'';$('dsep').hidden=!(p.sep>p.price);$('dsep').textContent=p.sep>p.price?'Por separado, '+eur(p.sep):'';$('dmat').textContent=matLine(p);$('dstock').hidden=p.status!='nostock';$('dstock').textContent=NOSTOCK;drawAdd(p)}
 $('grid').onclick=e=>{const a=e.target.closest('.qadd');if(a){quickAdd(+a.dataset.a,a);return}const ar=e.target.closest('.arr');if(ar){const t=ar.parentNode.querySelector('.trk');t.scrollBy({left:(ar.classList.contains('next')?1:-1)*t.clientWidth,behavior:'smooth'});return}const c=e.target.closest('.open,.ph');if(!c)return;const k=+c.dataset.k;if(editing)openPiece(list[k].i);else{show(k);dlg.showModal()}};
 $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('close').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
 dlg.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
 window.addEventListener('hashchange',fromHash);
 const PAGES=['encargos','como-funciona'];
-function route(){const h=location.hash.slice(1),v=PAGES.includes(h)?h:'';const was=document.body.dataset.view||'';document.body.dataset.view=v;
-  document.querySelectorAll('#navlinks a[href^="#"]').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')=='#'+(v||'catalogo')));
+function route(){const h=location.hash.slice(1),pp=location.pathname.replace(/^\/|\/$/g,''),v=PAGES.includes(pp)?pp:PAGES.includes(h)?h:'';const was=document.body.dataset.view||'';document.body.dataset.view=v;
+  document.querySelectorAll('#navlinks a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==(v?'/'+v:'/#catalogo')));if(v)document.title=v=='encargos'?'Encargos con historia: joyas personalizadas hechas a mano | ByGadeba':'Cómo hacer un pedido | ByGadeba';
   if(v)window.scrollTo({top:0,behavior:'instant'});
   else if(was){const t=h&&document.getElementById(h);requestAnimationFrame(()=>t?t.scrollIntoView({behavior:'instant'}):window.scrollTo({top:0,behavior:'instant'}))}}
 window.addEventListener('hashchange',route);route();
+/* Navegación con URLs reales (sin recargar la página) */
+function goPath(href){const u=new URL(href,location.origin);history.pushState(null,'',u.pathname+u.search+u.hash);if(dlg.open)dlg.close();const pt=pathTipo();if(pt){tipo=pt;occ='';render()}else if(u.pathname=='/'&&!u.hash){tipo='';occ='';render()}route();if(u.hash&&!PAGES.includes(u.hash.slice(1))){const t=document.getElementById(u.hash.slice(1));if(t)t.scrollIntoView({behavior:'smooth'})}}
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const a=e.target.closest('a[href^="/"]');if(!a||a.target=='_blank'||a.hasAttribute('data-info'))return;const u=new URL(a.href);if(u.origin!=location.origin)return;if(/^\/(|encargos|como-funciona|pendientes-largos|pendientes-de-aro|pendientes-cortos|collares|pulseras|conjuntos)$/.test(u.pathname)){e.preventDefault();document.body.classList.remove('menu');goPath(a.href)}});
+window.addEventListener('popstate',()=>{const pt=pathTipo();tipo=pt;if(!location.hash)occ='';render();route();const m=location.pathname.match(/^\/pieza\/([a-z0-9-]+)$/);if(m)openPieceUrl(m[1]);else if(dlg.open)dlg.close()});
+/* Ficha de pieza con su propia URL: /pieza/<id> */
+function openPieceUrl(id){let k=list.findIndex(x=>x.p.id==id);if(k<0){tipo='';occ='';met='';render();k=list.findIndex(x=>x.p.id==id)}if(k<0)return;show(k);if(!dlg.open)dlg.showModal()}
+dlg.addEventListener('close',()=>{if(urlBeforeDlg!==null){history.replaceState(null,'',urlBeforeDlg);urlBeforeDlg=null;route()}});
+{const m=location.pathname.match(/^\/pieza\/([a-z0-9-]+)$/);if(m){urlBeforeDlg='/';setTimeout(()=>openPieceUrl(m[1]),0)}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')==location.hash&&PAGES.includes(location.hash.slice(1)))window.scrollTo({top:0,behavior:'smooth'})});
 $('grid').addEventListener('scroll',e=>{const t=e.target;if(!t.classList||!t.classList.contains('trk'))return;const i=Math.round(t.scrollLeft/t.clientWidth);t.parentNode.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j==i))},true);
 const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').getBoundingClientRect().bottom+'px');addEventListener('scroll',setHH,{passive:true});addEventListener('resize',setHH);
