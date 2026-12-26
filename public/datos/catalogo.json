@@ -1049,73 +1049,108 @@
     {
       "t": "Aviso legal",
       "p": [
+        "En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de los datos de la titular de esta web.",
         "## Titular",
-        "Esta web es el catálogo de ByGadeba, marca de bisutería hecha a mano por Ángela Garrote.",
+        "- Nombre: Ángela Garrote, que diseña y elabora a mano las piezas de la marca ByGadeba.",
         "- Email de contacto: bygadeba@gmail.com",
         "- Instagram: @bygadeba",
-        "## Uso de la web",
-        "La web sirve para consultar los modelos y preparar un pedido. El pedido no se cierra en la web: se envía por mensaje directo de Instagram o por email y se confirma por esa vía.",
-        "Las fotos, textos y diseños de las piezas son propiedad de ByGadeba. No se pueden copiar ni usar sin permiso."
+        "- Dominio: bygadeba.com",
+        "## Objeto de la web",
+        "Esta web es el catálogo de ByGadeba. Sirve para consultar los modelos y preparar un pedido. El pedido no se paga ni se cierra en la web: se envía por mensaje directo de Instagram o por email y se confirma por esa vía, según las condiciones de venta.",
+        "## Propiedad intelectual",
+        "Las fotos, textos, diseños de las piezas, logotipo y nombre ByGadeba pertenecen a su titular. No se pueden copiar, reproducir ni usar con fines comerciales sin permiso por escrito. Puedes compartir enlaces a la web y a las publicaciones de Instagram.",
+        "## Responsabilidad",
+        "Intento que la información de la web (fotos, descripciones, precios y disponibilidad) sea exacta y esté actualizada. Si detecto un error en un precio o en la disponibilidad de una pieza, te lo diré antes de confirmar tu pedido y podrás aceptarlo o cancelarlo sin coste. La web enlaza a Instagram y a otros servicios de terceros, de cuyo contenido no soy responsable.",
+        "## Legislación aplicable",
+        "Esta web y las compras que se hagan a través de ella se rigen por la legislación española. Si eres consumidora, puedes reclamar ante los tribunales de tu domicilio."
       ]
     },
     {
       "t": "Condiciones de venta",
       "p": [
+        "Estas condiciones se aplican a los pedidos que se preparan desde esta web. Te recomiendo leerlas antes de enviar tu pedido y guardar una copia.",
         "## Cómo se hace un pedido",
-        "Preparas tu carrito en la web y me lo envías por Instagram o por email. El pedido queda confirmado cuando te respondo con el precio final, el plazo y la forma de pago, y tú das el visto bueno.",
-        "## Precios y pago",
-        "Te indico el precio de cada pieza al confirmar el pedido.",
-        "- Formas de pago: [PENDIENTE: Bizum, transferencia…]",
+        "1. Preparas tu carrito en la web, eliges dorado o plateado y, si quieres, una fecha.",
+        "2. Me lo envías por mensaje directo de Instagram o por email. Enviar el carrito no te obliga a comprar: es una solicitud.",
+        "3. Te respondo con un resumen: piezas, precio total, gastos de envío, forma de pago y plazo de entrega.",
+        "4. El pedido queda cerrado cuando aceptas ese resumen y haces el pago. Te confirmaré el pedido por escrito (por mensaje o email) para que lo tengas guardado.",
+        "## Precios",
+        "Los precios de la web son precios finales por pieza, en euros. Los gastos de envío no están incluidos: te los indico siempre antes de que confirmes el pedido.",
+        "Si hay un error evidente en un precio de la web, te lo comunicaré antes de cerrar el pedido y podrás aceptarlo o cancelarlo sin coste.",
+        "## Pago",
+        "Te indico las formas de pago disponibles en el resumen del pedido, antes de que pagues nada. Nunca te pediré los datos de tu tarjeta por mensaje.",
         "## Plazo de elaboración",
-        "Cada pieza se hace a mano bajo pedido. Necesito al menos 6 días para prepararla. Si la necesitas para una fecha concreta, dímelo al hacer el pedido y te confirmo si llego.",
+        "Cada pieza se hace a mano cuando la pides. Necesito al menos 7 días para prepararla. Si la necesitas para una fecha concreta, indícala en el carrito y te confirmo si llego antes de que pagues.",
         "## Piezas artesanales",
-        "Cada pieza es única. Al estar hecha a mano y con materiales naturales, puede haber pequeñas diferencias con la foto: el tamaño, la forma o el tono de una perla, el veteado de la resina o el color del vidrio. Estas diferencias forman parte del carácter de la pieza y no se consideran un defecto.",
+        "Cada pieza es única. Al estar hecha a mano y con materiales naturales, puede haber pequeñas diferencias con la foto: el tamaño, la forma o el tono de una perla, el veteado de la resina o el color del vidrio. Estas diferencias son propias de una pieza artesanal y no se consideran un defecto.",
         "## Materiales",
         "- Metal: acero inoxidable, en dorado o plateado.",
         "- Bolitas de colores: vidrio.",
         "- Piezas alargadas de color: resina.",
-        "- Perlas, nácar y conchas naturales."
+        "- Perlas, nácar y conchas naturales.",
+        "Si tienes alergia a algún metal o material, dímelo antes de hacer el pedido.",
+        "## Reclamaciones",
+        "Si tienes cualquier problema con tu pedido, escríbeme a bygadeba@gmail.com o por Instagram y te respondo lo antes posible. Si no llegamos a un acuerdo, puedes acudir a los servicios de consumo de tu comunidad autónoma o de tu ayuntamiento, o a la Junta Arbitral de Consumo."
       ]
     },
     {
       "t": "Envíos",
       "p": [
-        "- Zona de envío: [PENDIENTE: península / toda España…]",
-        "- Coste: [PENDIENTE: precio del envío o si es gratis a partir de un importe]",
-        "- Plazo de entrega: [PENDIENTE: días de envío] una vez terminada la pieza.",
-        "También es posible la entrega en mano en Madrid, si lo acordamos.",
-        "Si el paquete llega dañado, escríbeme en las 48 horas siguientes a recibirlo con una foto del paquete y de la pieza."
+        "## Envío a domicilio",
+        "Te indico el coste y el plazo del envío en el resumen del pedido, antes de que lo confirmes. El plazo empieza a contar cuando la pieza está terminada.",
+        "Salvo que acordemos otra fecha, recibirás tu pedido en un máximo de 30 días desde que lo confirmes.",
+        "## Entrega en mano",
+        "En Madrid también podemos quedar para la entrega en mano, si lo acordamos.",
+        "## Si el paquete llega dañado",
+        "Escríbeme en cuanto lo recibas, a ser posible en las 48 horas siguientes, con una foto del paquete y de la pieza, y lo solucionamos. Avisarme pronto me ayuda a reclamar a la empresa de transporte, pero no te quita los derechos que te da la ley.",
+        "Hasta que recibes el pedido, el riesgo de pérdida o daño durante el transporte es mío."
       ]
     },
     {
       "t": "Garantía y devoluciones",
       "p": [
-        "## Garantía",
-        "Todas las piezas tienen la garantía que marca la ley. Si una pieza llega con un defecto de fabricación, escríbeme con una foto y la reparo o la sustituyo sin coste.",
+        "## Garantía legal",
+        "Todas las piezas tienen la garantía legal de conformidad que establece la Ley General para la Defensa de los Consumidores y Usuarios. Si una pieza tiene un defecto de fabricación o no se corresponde con lo que compraste, escríbeme con una foto y la reparo o la sustituyo sin coste para ti. Si eso no es posible, te devuelvo el dinero o rebajamos el precio.",
         "No se consideran defectos:",
         "- Las pequeñas diferencias propias de una pieza hecha a mano y de los materiales naturales (por ejemplo, que la perla no sea idéntica a la de la foto).",
-        "- El desgaste por el uso, los golpes, tirones o el contacto con agua, perfume, cremas o productos químicos.",
+        "- El desgaste normal por el uso, los golpes, tirones o el contacto con agua, perfume, cremas o productos químicos.",
         "## Cuidados",
         "Para que tus piezas duren más, guárdalas por separado y en seco, y póntelas después del perfume y las cremas.",
-        "## Devoluciones",
-        "- Pendientes: por higiene se entregan precintados. Una vez abierto el precinto no se admite su devolución.",
-        "- Piezas personalizadas o hechas según tus indicaciones: no admiten devolución.",
-        "- Resto de piezas (collares y pulseras del catálogo sin personalizar): tienes 14 días desde que las recibes para devolverlas sin dar explicaciones, sin usar y en su estado original. Escríbeme antes de enviarlas. Los gastos de la devolución corren de tu cuenta y te devuelvo el importe en un máximo de 14 días."
+        "## Derecho de desistimiento (devoluciones)",
+        "Como compras a distancia, tienes 14 días naturales desde que recibes tu pedido para desistir de la compra sin dar explicaciones, con estas excepciones que marca la ley (artículo 103 de la Ley General para la Defensa de los Consumidores y Usuarios):",
+        "- Pendientes: por higiene se entregan precintados. Si se abre el precinto después de la entrega, no se pueden devolver. Con el precinto intacto, sí.",
+        "- Piezas personalizadas o hechas según tus indicaciones (colores, medidas o diseños a tu gusto, encargos con tus propios materiales): no admiten desistimiento.",
+        "Para el resto de piezas (collares, pulseras y pendientes con el precinto intacto):",
+        "1. Escríbeme a bygadeba@gmail.com o por Instagram dentro de los 14 días diciendo que quieres desistir. Puedes usar el modelo de formulario de abajo, aunque no es obligatorio.",
+        "2. Envíame la pieza en los 14 días siguientes, sin usar y en su estado original. Los gastos de la devolución corren de tu cuenta.",
+        "3. Te devuelvo todo lo que pagaste, incluido el envío original (el estándar), en un máximo de 14 días desde que me avisas, con la misma forma de pago que usaste salvo que acordemos otra. Puedo esperar a recibir la pieza antes de hacer el reembolso.",
+        "## Modelo de formulario de desistimiento",
+        "A la atención de Ángela Garrote (ByGadeba), bygadeba@gmail.com:",
+        "Por la presente le comunico que desisto de mi contrato de venta del siguiente bien: [pieza]. Pedido el [fecha] y recibido el [fecha]. Nombre: [tu nombre]. Dirección: [tu dirección]. Fecha y firma (solo si lo envías en papel)."
       ]
     },
     {
       "t": "Privacidad",
       "p": [
+        "## Responsable",
+        "Ángela Garrote (ByGadeba). Contacto: bygadeba@gmail.com.",
         "## Qué datos uso",
-        "Solo los que me das al hacer un pedido: tu nombre, tu usuario de Instagram o tu email y la dirección de envío.",
-        "## Para qué",
-        "Únicamente para gestionar y enviar tu pedido y contactar contigo sobre él. No los cedo a nadie, salvo a la empresa de transporte para hacer la entrega.",
+        "Solo los que me das al hacer un pedido o al escribirme: tu nombre, tu usuario de Instagram o tu email, tu dirección de envío y lo que me cuentes sobre el pedido.",
+        "## Para qué y con qué base legal",
+        "- Para gestionar, preparar y enviar tu pedido y hablar contigo sobre él. Base legal: la ejecución del contrato que pides (artículo 6.1.b del RGPD).",
+        "- Para cumplir obligaciones legales, como atender garantías o reclamaciones. Base legal: obligación legal (artículo 6.1.c del RGPD).",
+        "No uso tus datos para publicidad ni para enviarte comunicaciones comerciales, y no tomo decisiones automatizadas con ellos.",
+        "## Quién más puede verlos",
+        "- La empresa de transporte, solo para hacer la entrega.",
+        "- Los servicios que uso para comunicarme contigo: Instagram (Meta Platforms) y Gmail (Google). Si me escribes por ellos, tus mensajes también se rigen por sus propias políticas de privacidad. Estas empresas pueden tratar datos fuera de la Unión Europea, con las garantías previstas en el RGPD (como el Marco de Privacidad de Datos UE-EE. UU.).",
+        "- El proveedor que aloja la web (Cloudflare), que trata datos técnicos de conexión, como la dirección IP, para servirla y protegerla.",
+        "No vendo ni cedo tus datos a nadie más, salvo obligación legal.",
         "## Cuánto tiempo",
-        "Los guardo mientras dure el pedido y el tiempo que obligue la ley.",
+        "Los guardo mientras gestionamos tu pedido y, después, el tiempo necesario para atender garantías y posibles reclamaciones o el que exija la ley. Luego los borro.",
         "## Tus derechos",
-        "Puedes pedirme acceder a tus datos, corregirlos o borrarlos escribiendo a bygadeba@gmail.com. Si crees que no se han tratado bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+        "Puedes pedirme acceder a tus datos, corregirlos, borrarlos, limitar u oponerte a su uso o recibirlos en un formato portable, escribiendo a bygadeba@gmail.com. Si crees que no se han tratado bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
         "## Cookies",
-        "Esta web no usa cookies de seguimiento ni publicidad. El carrito se guarda solo en tu navegador para que no lo pierdas, y no me llega ningún dato hasta que tú me envías el pedido."
+        "Esta web no usa cookies de seguimiento, analítica ni publicidad, por eso no te pide permiso. Solo guarda tu carrito en tu propio navegador para que no lo pierdas. Es un almacenamiento técnico necesario, y no me llega ningún dato hasta que tú me envías el pedido. Puedes borrarlo cuando quieras desde los ajustes de tu navegador."
       ]
     }
   ],

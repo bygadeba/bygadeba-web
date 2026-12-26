@@ -210,7 +210,7 @@ renderTexts();fromHash();
 {const f=(D.feed||[]).filter(u=>safeImg(u));$('iggrid').innerHTML=f.length?f.map(u=>`<a href="${IG}" aria-label="Publicación de @bygadeba en Instagram"><img loading="lazy" class="worn" src="${esc(safeImg(u))}" alt="Publicación de @bygadeba"></a>`).join(''):''}
 /* información legal */
 {const L=D.legal||[];
- $('flegal').innerHTML=L.map((x,i)=>`<a href="#info" data-info="${i}">${esc(x.t)}</a>`).join('');
+ $('flegal').innerHTML=L.map((x,i)=>`<a href="#info" data-info="${i}">${esc(x.t)}</a>`).join('')+`<a href="mailto:bygadeba@gmail.com?subject=${encodeURIComponent('Desisto de mi pedido')}&body=${encodeURIComponent('Hola Ángela:\n\nTe comunico que desisto de mi contrato de venta de la siguiente pieza: \nPedido el (fecha): \nRecibido el (fecha): \nNombre: \nDirección: \n\nGracias.')}">Desistir del contrato</a>`;
  $('ltabs').innerHTML=L.map((x,i)=>`<button data-li="${i}">${esc(x.t)}</button>`).join('');
  const showL=i=>{$('ltabs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('lbody').innerHTML=(L[i]?.p||[]).map(t=>t.startsWith('## ')?`<h4>${esc(t.slice(3))}</h4>`:t.startsWith('- ')?`<p class="li">${esc(t.slice(2))}</p>`:`<p>${esc(t)}</p>`).join('');$('lbody').scrollTop=0};
  document.addEventListener('click',e=>{const a=e.target.closest('[data-info]');if(!a)return;e.preventDefault();document.body.classList.remove('menu');if(!$('idlg').open)$('idlg').showModal();showL(+a.dataset.info)});
